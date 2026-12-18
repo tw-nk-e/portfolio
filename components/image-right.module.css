@@ -1,0 +1,24 @@
+/*
+ * Floated right, so the text that follows wraps around it. Never more than 40%
+ * of the column, so the text keeps the larger share however wide the image is
+ * asked to be. `height: auto` keeps the file's proportions: the width and
+ * height attributes Next writes only serve to reserve the box before the image
+ * loads.
+ */
+.image {
+  float: right;
+  width: min(var(--image-width, 240px), 40%);
+  height: auto;
+  margin: 0.25rem 0 1rem 1.75rem;
+  border-radius: 12px;
+}
+
+/* Phone width: centred above the text instead of squeezing it. */
+@media (max-width: 640px) {
+  .image {
+    float: none;
+    display: block;
+    width: min(var(--image-width, 240px), 100%);
+    margin: 1rem auto;
+  }
+}
