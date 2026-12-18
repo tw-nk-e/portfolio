@@ -1,0 +1,11 @@
+# Dependabot keeps the GitHub Actions in the workflows up to date.
+# The actions are pinned to a commit SHA (immutable, so safer than a tag), but
+# a SHA never updates itself: Dependabot opens a pull request that bumps both
+# the SHA and its `# vX.Y.Z` comment. Nothing changes until it is merged.
+# https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+version: 2 # File format version, always 2.
+updates:
+  - package-ecosystem: github-actions # The `uses:` lines of the workflows.
+    directory: / # Repository root: Dependabot reads .github/workflows/ from it.
+    schedule:
+      interval: weekly # Checks for new releases once a week.
