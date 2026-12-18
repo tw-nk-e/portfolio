@@ -1,64 +1,113 @@
-name: Deploy GitHub Page
+name: Deploy Portfolio
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+    paths:
+      - '.github/**'
+      - 'app/**'
+      - 'components/**'
+      - 'content/**'
+      - 'public/**'
+      - 'mdx-components.js'
+      - 'next.config.mjs'
+      - 'package-lock.json'
+      - 'package.json'
+      - 'site.config.js'
   workflow_dispatch:
 
-permissions:
-  # https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions
-  contents: read # This is required for actions/checkout.
-  pages: write
-  id-token: write # This is required for requesting the JWT (AWS OIDC).
+# Deny everything by default; each job asks only for what it needs.
+permissions: {}
 
+defaults:
+  run:
+    # Run each step in a pseudo-terminal (`script`) so tools output colors.
+    # --return keeps the step's exit code; bash runs in strict mode
+    # (-e, -u, -o pipefail).
+    shell: >-
+      script --return --quiet
+      --command "bash --noprofile --norc -euo pipefail {0}"
+      /dev/null
+    working-directory: .
+
+# Deployments run one at a time, in push order; none is ever cancelled.
 concurrency:
-  group: pages
+  group: ${{ github.workflow }}
+  queue: max
   cancel-in-progress: false
 
 jobs:
-  build:
+  audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # actions/checkout
     steps:
-      - uses: actions/checkout@v7
+      - name: Clone repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Nextra reads the git history to date the pages; a shallow clone
-          # makes it emit a warning and skip the "last updated" timestamps.
-          fetch-depth: 0 # complete git history
+          persist-credentials: false # no git command needs the token after the clone
       - name: Install Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          # Node 20 reached end-of-life on 2026-04-30; 24 is LTS until 2028-04-30.
-          node-version: 24
-          cache: npm # caches the npm download cache (~/.npm), not the build
-      # Automatically sets the correct `base_path`.
-      - uses: actions/configure-pages@v6
-      # Install npm dependencies for CI/CD.
-      - name: pre_build
-        run: npm ci
-      # No cache on .next/cache on purpose: it weighs ~120 MB here for barely
-      # 5s of compilation saved. Uploading and downloading it would cost more
-      # than it saves, and would churn through the repository cache quota.
-      # Next.js still warns "No build cache found" on every run: that warning
-      # is expected, and ignored.
-      - name: build
+          node-version: 24 # LTS until 2028-04-30
+          package-manager-cache: false # no shared cache in a deploy workflow
+      # npm audit reads package-lock.json: no `npm ci`, so no install script runs.
+      - name: Security audit
+        run: npm run audit:ci
+
+  build:
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read # actions/checkout
+      pages: read # actions/configure-pages reads the site's URL from the Pages API
+    steps:
+      - name: Clone repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # no git command needs the token after the clone
+          fetch-depth: 0 # Nextra reads the git history to date the pages.
+      - name: Install Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24 # LTS until 2028-04-30
+          package-manager-cache: false # no shared cache in a deploy workflow
+      # Its `base_path` output is "/<repo>" for a project site, "" for a user
+      # site or a custom domain.
+      - name: Resolve Pages base path
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      # Installs exactly what package-lock.json lists.
+      # --no-audit: the audit job already ran it;
+      # --no-fund: hides the funding message.
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build
         run: npm run build
         env:
-          # Serves the site at /<repo-name>. If you're using a repo named
-          # <your-username>.github.io (the “user” site), replace the line below
-          # with: PAGES_BASE_PATH: “”
-          PAGES_BASE_PATH: /${{ github.event.repository.name }}
-      - name: Uploading artifact
-        uses: actions/upload-pages-artifact@v5
+          # Sub-path the site is served from, read by next.config.mjs.
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      # Packs out/ into a single artifact.tar, uploaded as the `github-pages`
+      # artifact: the name and format actions/deploy-pages expects.
+      - name: Upload site
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: out
+          path: out/
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write # create the Pages deployment
+      id-token: write # OIDC token: proves the deployment comes from this workflow
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy on GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
