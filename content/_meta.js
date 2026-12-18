@@ -1,5 +1,7 @@
 // Navigation order and labels (sidebar + navbar).
-// Key = .mdx filename (without extension), value = displayed label.
+// Key = .mdx filename or folder name (without extension). Value = the label,
+// or an object (`title`, `display`, `type`, `theme`).
+// https://nextra.site/docs/file-conventions/meta-file
 export default {
   // Home stays served at `/` but is hidden from the sidebar: the navbar logo
   // already links back to it. `breadcrumb: false` avoids repeating the title
@@ -11,7 +13,21 @@ export default {
     theme: { toc: false, sidebar: false, breadcrumb: false, pagination: false },
   },
   about: {
-    title: 'About Me',
-    theme: { breadcrumb: false }
+    // display: 'hidden',
+    title: 'PROFILE',
+    theme: { toc: false, breadcrumb: false },
+    type: 'page'
+  },
+  work: {
+    // display: 'hidden',
+    title: 'EXPÉRIENCE',
+    theme: { toc: false, breadcrumb: false },
+    type: 'page'
+  },
+  certification: {
+    // display: 'hidden',
+    title: 'CERTIFICATION',
+    theme: { toc: false, breadcrumb: false },
+    type: 'page'
   }
 }
