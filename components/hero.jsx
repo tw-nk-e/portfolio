@@ -1,6 +1,6 @@
-import Link from 'next/link'
-import { RevealFx } from './reveal-fx'
-import styles from './hero.module.css'
+import Link from 'next/link';
+import { RevealFx } from './reveal-fx';
+import styles from './hero.module.css';
 
 /**
  * Home page hero, modelled on the Magic Portfolio layout: an optional badge,
@@ -48,5 +48,5 @@ export function Hero({ badge, headline, subline, cta }) {
         </RevealFx>
       )}
     </header>
-  )
+  );
 }

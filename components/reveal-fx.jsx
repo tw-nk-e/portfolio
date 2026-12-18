@@ -1,4 +1,4 @@
-import styles from './reveal-fx.module.css'
+import styles from './reveal-fx.module.css';
 
 /**
  * Reveals its children with a left-to-right mask wipe, a blur and a slight
@@ -40,11 +40,11 @@ export function RevealFx({
         '--reveal-duration': `${speed}s`,
         '--reveal-translate-y':
           typeof translateY === 'number' ? `${translateY}rem` : translateY,
-        ...style
+        ...style,
       }}
       {...rest}
     >
       {children}
     </Tag>
-  )
+  );
 }

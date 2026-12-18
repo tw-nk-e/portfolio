@@ -1,7 +1,7 @@
-'use client'
+'use client';
 
-import { useEffect, useRef } from 'react'
-import styles from './typewriter.module.css'
+import { useEffect, useRef } from 'react';
+import styles from './typewriter.module.css';
 
 /**
  * Types a list of phrases one character at a time, erases them, moves on.
@@ -31,68 +31,68 @@ export function Typewriter({
   loop = false,
   deleteSpeed = 50,
   delay = 1500,
-  className
+  className,
 }) {
-  const outputRef = useRef(null)
+  const outputRef = useRef(null);
 
-  const phrases = (Array.isArray(text) ? text : [text]).filter(Boolean)
+  const phrases = (Array.isArray(text) ? text : [text]).filter(Boolean);
   // A single primitive standing in for the list, so the effect does not
   // restart on every parent render just because the array literal is new.
-  const key = JSON.stringify(phrases)
+  const key = JSON.stringify(phrases);
 
   useEffect(() => {
-    const node = outputRef.current
-    if (!node) return
+    const node = outputRef.current;
+    if (!node) return;
 
-    const list = JSON.parse(key)
-    if (!list.length) return
+    const list = JSON.parse(key);
+    if (!list.length) return;
 
     // Typing is a lot of motion. Honour the OS setting and just show the text.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      node.textContent = list[0]
-      return
+      node.textContent = list[0];
+      return;
     }
 
-    let timer
-    let phrase = 0
-    let count = 0
-    let erasing = false
+    let timer;
+    let phrase = 0;
+    let count = 0;
+    let erasing = false;
 
     const step = () => {
-      const current = list[phrase]
+      const current = list[phrase];
 
       if (!erasing) {
-        count += 1
-        node.textContent = current.slice(0, count)
+        count += 1;
+        node.textContent = current.slice(0, count);
 
         if (count === current.length) {
           // Unlike upstream, a non-looping run plays the whole list once
           // rather than stopping on the first phrase.
-          if (phrase === list.length - 1 && !loop) return
-          erasing = true
-          timer = setTimeout(step, delay)
-          return
+          if (phrase === list.length - 1 && !loop) return;
+          erasing = true;
+          timer = setTimeout(step, delay);
+          return;
         }
-        timer = setTimeout(step, speed)
-        return
+        timer = setTimeout(step, speed);
+        return;
       }
 
-      count -= 1
-      node.textContent = current.slice(0, count)
+      count -= 1;
+      node.textContent = current.slice(0, count);
 
       if (count === 0) {
-        erasing = false
-        phrase = (phrase + 1) % list.length
+        erasing = false;
+        phrase = (phrase + 1) % list.length;
       }
-      timer = setTimeout(step, erasing ? deleteSpeed : speed)
-    }
+      timer = setTimeout(step, erasing ? deleteSpeed : speed);
+    };
 
-    node.textContent = ''
-    timer = setTimeout(step, speed)
+    node.textContent = '';
+    timer = setTimeout(step, speed);
 
     // One timer alive at a time, and it dies with the effect.
-    return () => clearTimeout(timer)
-  }, [key, speed, deleteSpeed, delay, loop])
+    return () => clearTimeout(timer);
+  }, [key, speed, deleteSpeed, delay, loop]);
 
   return (
     <span className={className ? `${styles.line} ${className}` : styles.line}>
@@ -108,5 +108,5 @@ export function Typewriter({
         <span className={styles.cursor}>{cursor}</span>
       </span>
     </span>
-  )
+  );
 }
