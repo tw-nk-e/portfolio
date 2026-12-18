@@ -28,7 +28,7 @@ const logo = (
 );
 
 // Top navigation bar.
-const navbar = <Navbar logo={logo} projectLink={site.repository} />;
+const navbar = <Navbar logo={logo} projectLink={null} />;
 
 // Search bar (Pagefind). Only the wording is customised here — the index is
 // loaded at runtime from /_pagefind/, produced by the `postbuild` script.
