@@ -1,14 +1,10 @@
-import { Footer } from 'nextra-theme-docs'
-import styles from './site-footer.module.css'
-
-// `public/` and the App Router icons are served from the site sub-path
-// (/<repo>/icon.svg) but Next does not prefix the URLs we write ourselves.
-// Empty on a user site and in `next dev`. Same helper as cert-card.jsx.
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
-const asset = path => (path.startsWith('/') ? basePath + path : path)
+import { Footer } from 'nextra-theme-docs';
+import { SiteLogo } from './site-logo';
+import styles from './site-footer.module.css';
 
 /**
  * Site footer: logo, copyright, attribution on a single pipe-separated row.
+ * `owner` comes from site.config.js (passed by app/layout.jsx).
  *
  * Wraps the theme's <Footer> rather than replacing it, so the surrounding
  * chrome (background band, separator, safe-area padding) stays the theme's job.
@@ -16,28 +12,23 @@ const asset = path => (path.startsWith('/') ? basePath + path : path)
  * puts `justify-center` on the <footer> itself, and filling the row leaves it
  * nothing to centre — no specificity fight with its utility classes.
  */
-export function SiteFooter() {
+export function SiteFooter({ owner }) {
   return (
     <Footer className={styles.footer}>
       <div className={styles.inner}>
-        {/* Decorative: the name is spelled out right beside it. */}
-        <img
-          className={styles.logo}
-          src={asset('/icon.svg')}
-          alt=""
-          width={18}
-          height={18}
-        />
+        <SiteLogo size={18} className={styles.logo} />
         {/* Punctuation, not content — kept out of the accessibility tree. */}
         <span className={styles.separator} aria-hidden="true">
           |
         </span>
-        <span>© {new Date().getFullYear()} Maxime DEVOULX</span>
+        <span>
+          © {new Date().getFullYear()} {owner}
+        </span>
         <span className={styles.separator} aria-hidden="true">
           |
         </span>
         <span className={styles.muted}>Built with Nextra ❤️</span>
       </div>
     </Footer>
-  )
+  );
 }

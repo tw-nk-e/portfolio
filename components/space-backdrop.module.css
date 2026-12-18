@@ -1,0 +1,146 @@
+/*
+ * Deep-space backdrop, see space-backdrop.jsx.
+ *
+ * Adapted from https://21st.dev/@naturaldoc/components/space-login (MIT
+ * License, notice at the top of space-backdrop.jsx). The colours, gradients,
+ * blur radii and breakpoints are the original's, converted from its Tailwind
+ * classes.
+ *
+ * Fixed at z-index -1, inside the stacking context that <body> forms (see
+ * app/globals.css): above <html>'s background, below all content. No
+ * background of its own: the deep-space colour is <html>'s, which Nextra
+ * paints from `--nextra-bg`, set once in app/layout.jsx.
+ */
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /*
+   * The *large* viewport height rather than `inset: 0`. On mobile the visible
+   * area grows and shrinks as the address bar slides away; following it would
+   * resize the canvas, and redraw the sky, on every scroll.
+   */
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Painted by script once the page is live: fade in rather than pop. */
+.stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-out;
+}
+
+.stars[data-ready] {
+  opacity: 1;
+}
+
+/*
+ * Planet glow along the bottom edge: a wide ellipse, mostly below the fold, of
+ * which only the upper rim rises into view. Two layers, as in the original — a
+ * warm glow, then a lighter haze blended in `screen` mode to lift it. The
+ * transform also makes .horizon a stacking context, which keeps that blend
+ * between the two layers, as upstream does.
+ *
+ * Blur is expensive to paint, but nothing here moves: it is painted once, then
+ * only composited.
+ */
+.horizon {
+  position: absolute;
+  left: 50%;
+  bottom: -12rem;
+  width: 160vw;
+  max-width: 1900px;
+  height: 480px;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 640px) {
+  .horizon {
+    bottom: -14rem;
+    height: 550px;
+  }
+}
+
+@media (min-width: 768px) {
+  .horizon {
+    bottom: -16rem;
+    height: 620px;
+  }
+}
+
+.glow,
+.haze {
+  position: absolute;
+  inset: 0;
+  border-radius: 100%;
+}
+
+.glow {
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(224, 102, 70, 0.95) 0%,
+    rgba(199, 81, 58, 0.75) 20%,
+    rgba(67, 142, 145, 0.5) 42%,
+    rgba(20, 48, 70, 0.25) 60%,
+    transparent 80%
+  );
+  filter: blur(32px);
+}
+
+.haze {
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(255, 170, 110, 0.6) 0%,
+    rgba(94, 219, 210, 0.4) 30%,
+    transparent 65%
+  );
+  filter: blur(48px);
+  opacity: 0.4;
+  mix-blend-mode: screen;
+}
+
+/*
+ * Two opaque strips of the theme sit over the sky. `:has(.backdrop)` ties these
+ * rules to the backdrop being there, and gives each selector the local class
+ * that CSS Modules require.
+ *
+ * The footer band (`dark:bg-neutral-900`) sits right where the horizon glows.
+ * Translucent, it lets the glow through while the darkened pane keeps the
+ * footer text legible over it. It is the element that directly wraps
+ * <footer>: the theme gives it no class to hook on other than its generated
+ * utilities.
+ */
+body:has(.backdrop) div:has(> footer) {
+  background-color: rgba(var(--nextra-bg), 0.6);
+}
+
+/*
+ * The strip at the foot of the sidebar, holding the collapse button
+ * (`bg-nextra-bg`). Even a translucent pane showed there as a darker box over
+ * the stars, and it needs none: the sidebar's links scroll in their own
+ * container above it, so nothing ever passes beneath.
+ */
+body:has(.backdrop) :global(.nextra-sidebar-footer) {
+  background-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars {
+    transition: none;
+  }
+}
+
+/* Decoration only: no ink on paper, and out of the way of forced colours. */
+@media print, (forced-colors: active) {
+  .backdrop {
+    display: none;
+  }
+}
