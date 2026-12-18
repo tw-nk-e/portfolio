@@ -14,7 +14,8 @@ there is no index until a build has run, and nothing is needed at runtime.
 | --- | --- |
 | `package.json` | `pagefind` as a `devDependency`, plus the `postbuild` / `search:*` scripts |
 | `next.config.mjs` | `search: { codeblocks: false }` |
-| `app/layout.jsx` | `<Search>` with French labels |
+| `site.config.js` | `search`: the French labels of the search box |
+| `app/layout.jsx` | `<Search {...site.search}>` |
 | `.gitignore` | `/public/_pagefind/` (generated index, never committed) |
 
 ### The crux: two copies of the index
@@ -22,10 +23,10 @@ there is no index until a build has run, and nothing is needed at runtime.
 Pagefind writes to **one** directory at a time, but the two ways of running the
 site read from different places:
 
-- **`npm run dev`** serves static files out of `public/` → it needs
+- **`npm run dev`** serves static files out of `public/` -> it needs
   `public/_pagefind/`
 - **the static export** (`out/`) is produced by `next build`, so *before* the
-  index exists → it needs `out/_pagefind/`, written afterwards
+  index exists -> it needs `out/_pagefind/`, written afterwards
 
 Hence the double pass in `search:index`:
 
@@ -92,12 +93,12 @@ This is the one genuine trap in the setup. Two separate paths are involved:
 
 1. **Loading the bundle.** Nextra calls
    `addBasePath('/_pagefind/pagefind.js')`, so Next prefixes the `basePath`
-   itself → `/mon-portfolio/_pagefind/pagefind.js`. And because the path ends
+   itself -> `/mon-portfolio/_pagefind/pagefind.js`. And because the path ends
    in a file extension, `trailingSlash: true` does *not* append a trailing
    slash — which would break the import.
 2. **The result URLs.** With `output: 'export'`, Next writes into `out/`
    **without** nesting it under the `basePath`. Pagefind therefore produces
-   root-relative URLs (`/about/`, `/projects/`…). Nextra hands those to
+   root-relative URLs (`/about/`, `/work/`...). Nextra hands those to
    `next/link` and `router.push()`, which add the `basePath` back on
    navigation.
 
@@ -125,7 +126,7 @@ const withNextra = nextra({
 To keep a page out of the index, set `searchable: false` in its front matter —
 that is what drives the `data-pagefind-body` attribute on `<main>`.
 
-To remove the search box entirely: `<Layout search={null} …>` in
+To remove the search box entirely: `<Layout search={null} ...>` in
 `app/layout.jsx`.
 
 ## Versions
