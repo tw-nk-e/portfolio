@@ -1,0 +1,93 @@
+import styles from './experience.module.css';
+
+/**
+ * Professional experience as a vertical timeline: a line down the left edge,
+ * a dot and a card per position, and inside each card the position's
+ * milestones, year by year.
+ *
+ *   <Experience>
+ *     <Position title="..." company="..." start="2025-01">
+ *       <Milestone year="2025">What was done that year.</Milestone>
+ *     </Position>
+ *   </Experience>
+ *
+ * Server components only: rendered to static HTML at build time, no script
+ * shipped. Real ordered lists and <time> elements, so the chronology is
+ * there for screen readers, search engines and the Pagefind index, not just
+ * drawn.
+ *
+ * Positions render their own <h2>, so they do not show in Nextra's table of
+ * contents, which only knows the Markdown headings of the page.
+ */
+
+const monthYear = new Intl.DateTimeFormat('fr-FR', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC', // the build machine's time zone must not shift the month
+});
+
+/** '2025-01' -> 'janv. 2025', '2025' -> '2025'. */
+function formatDate(iso) {
+  const [year, month] = String(iso).split('-').map(Number);
+  return month
+    ? monthYear.format(new Date(Date.UTC(year, month - 1)))
+    : String(year);
+}
+
+/**
+ * `role="list"`: Safari drops the list semantics of a list styled with
+ * `list-style: none`, and with them the "list, 2 items" announcement.
+ */
+export function Experience({ children }) {
+  return (
+    <ol className={styles.timeline} role="list">
+      {children}
+    </ol>
+  );
+}
+
+/**
+ * - `title`   job title, rendered as the <h2>
+ * - `company` optional
+ * - `start`   'YYYY-MM' (or 'YYYY')
+ * - `end`     same format; leave it out for the current position, which then
+ *             reads "aujourd'hui" and gets a filled dot
+ */
+export function Position({ title, company, start, end, children }) {
+  return (
+    <li className={styles.position} data-current={end ? undefined : ''}>
+      <div className={styles.card}>
+        <header className={styles.header}>
+          <h2 className={styles.title}>{title}</h2>
+          {company && <p className={styles.company}>{company}</p>}
+          <p className={styles.period}>
+            <time dateTime={start}>{formatDate(start)}</time>
+            {' – '}
+            {end ? (
+              <time dateTime={end}>{formatDate(end)}</time>
+            ) : (
+              "aujourd'hui"
+            )}
+          </p>
+        </header>
+        {children && (
+          <ol className={styles.milestones} role="list">
+            {children}
+          </ol>
+        )}
+      </div>
+    </li>
+  );
+}
+
+/** One year of a position. Its content is plain MDX: text, lists, links. */
+export function Milestone({ year, children }) {
+  return (
+    <li className={styles.milestone}>
+      <time className={styles.year} dateTime={String(year)}>
+        {year}
+      </time>
+      <div className={styles.body}>{children}</div>
+    </li>
+  );
+}

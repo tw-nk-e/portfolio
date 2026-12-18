@@ -1,0 +1,202 @@
+/*
+ * Vertical timeline, see experience.jsx.
+ *
+ * Geometry lives in three variables on the list, so the line, the dots and the
+ * cards stay aligned at every width:
+ * - --line-x   centre of the line, from the list's left edge
+ * - --gutter   from the list's left edge to the cards
+ * - --pad-y    the cards' top padding, which sets where a title (and so its
+ *              dot) sits
+ *
+ * Colours: the logo's violet (#8b5cf6) for the timeline itself, the hero
+ * badge's lighter violet for company names. The site is dark only, so there is
+ * no light variant.
+ */
+.timeline {
+  --line-x: 0.375rem;
+  --gutter: 2rem;
+  --pad-y: 1.25rem;
+
+  position: relative;
+  margin: 2rem 0 0;
+  padding: 0 0 0 var(--gutter);
+  list-style: none;
+}
+
+/* The line, from the first dot down, fading as it goes back in time. */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--pad-y) + 0.8rem);
+  bottom: 0;
+  left: var(--line-x);
+  width: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    rgba(139, 92, 246, 0.6),
+    rgba(139, 92, 246, 0.05)
+  );
+}
+
+.position {
+  position: relative;
+}
+
+.position + .position {
+  margin-top: 1.5rem;
+}
+
+/*
+ * The dot, on the line and level with the card's title. Hollow for a past
+ * position: its fill is the page colour, which also masks the line behind it.
+ */
+.position::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--pad-y) + 0.8rem + 1px);
+  left: calc(var(--line-x) - var(--gutter));
+  width: 11px;
+  height: 11px;
+  box-sizing: border-box;
+  border: 2px solid #8b5cf6;
+  border-radius: 50%;
+  background: rgb(var(--nextra-bg));
+  transform: translate(-50%, -50%);
+}
+
+/* The current position: filled, with a soft ring. */
+.position[data-current]::before {
+  background: #8b5cf6;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.22);
+}
+
+/*
+ * A darkened pane over the star field: the sky stays visible around the
+ * text but never behind it. No `backdrop-filter`: blurring an animated canvas
+ * would cost a full re-blur on every frame.
+ */
+.card {
+  padding: var(--pad-y) 1.5rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(var(--nextra-bg), 0.72);
+}
+
+/* Title and company on the left, the period pinned top right. */
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'title period'
+    'company period';
+  column-gap: 1rem;
+  row-gap: 0.15rem;
+}
+
+.title {
+  grid-area: title;
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.6rem;
+  letter-spacing: -0.01em;
+  color: #f4f4f5;
+}
+
+.company {
+  grid-area: company;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #c4b5fd;
+}
+
+/* Same line height as the title, so the two share a baseline. */
+.period {
+  grid-area: period;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: #a1a1aa;
+}
+
+.milestones {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Year in a narrow column, text beside it. */
+.milestone {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1rem;
+  padding-top: 0.9rem;
+}
+
+/* Line height of the body's first line, so the year sits level with it. */
+.year {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  color: #a78bfa;
+}
+
+.body {
+  min-width: 0;
+  line-height: 1.75rem;
+  color: #cbd5e1;
+}
+
+/*
+ * Nextra's paragraphs and lists come with a 1.5rem top margin, too airy for a
+ * timeline. Two classes deep, to outrank its single-class utilities whatever
+ * the stylesheet order.
+ */
+.milestone .body > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.milestone .body > * + * {
+  margin-top: 0.5rem;
+}
+
+/* Phone width: everything in one column, the year above its text. */
+@media (max-width: 640px) {
+  .timeline {
+    --gutter: 1.5rem;
+    --pad-y: 1rem;
+  }
+
+  .card {
+    padding-inline: 1.1rem;
+  }
+
+  .header {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'title'
+      'company'
+      'period';
+  }
+
+  .period {
+    line-height: inherit;
+  }
+
+  .milestone {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .year {
+    line-height: 1.5rem;
+  }
+}
