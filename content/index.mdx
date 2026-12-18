@@ -1,15 +1,24 @@
 ---
 title: Maxime DEVOULX — AWS Cloud Architect & Technical Leader
+titleTemplate: false
 ---
 
 import { Hero } from '../components/hero'
 
 <Hero
-  headline="Architecte AWS, de la conception à l'exploitation"
-  badge="12 ans d'IT, dont 7 sur AWS"
+  headline={
+    <>
+      Architecte AWS
+      <br/>
+      de la conception à l'exploitation
+    </>
+  }
+  badge="Plus de 10 ans dans l'IT • Certifié AWS & HashiCorp"
   subline={
     <>
-      Une plateforme AWS ne se juge pas à sa mise en production, mais à ce qu'elle coûte, résiste et supporte trois ans plus tard.
+      Une plateforme AWS ne se juge pas à sa mise en production, mais à ce
+      qu'elle coûte, à ce qu'elle encaisse et à ce qu'elle devient — mois après
+      mois, sans jamais repartir de zéro.
     </>
   }
   cta={{ label: 'À propos', href: '/about' }}
