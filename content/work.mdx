@@ -14,10 +14,34 @@ import { Experience, Position, Milestone } from '../components/experience';
     start="2025-01"
   >
     <Milestone year="2025">
-      TBD
-    </Milestone>
-    <Milestone year="2025">
-      Description de ce que j'ai fait
+      **Gouvernance & Sécurité**
+
+      - **Gouvernance des accès AWS** _(Interne — DSI)_ : proposition d'un nouveau modèle de gouvernance (suppression des backdoors, revue des habilitations par profil, désactivation des comptes inactifs et centralisation des accès) pour reprendre la maîtrise des accès persistants.
+      - **Sécurisation des accès IAM / STS** _(Interne — Cloud Resell)_ : standardisation des rôles et policies IAM et durcissement des politiques de confiance _AssumeRole_ (MFA obligatoire, restriction à l'organisation AWS, contrôle d'accès par attributs ABAC).
+      - **Migration CloudTrail vers Splunk Cloud** _(Pharma — Principes actifs)_ : accompagnement de la migration et contrôle des flux (volumétrie, configuration IAM SQS/S3) pour garantir l'intégrité et l'exhaustivité des journaux de sécurité.
+
+      **Architecture & Mise en œuvre**
+
+      - **Incident critique P1 Bitwarden** _(Interne — DSI)_ : reconstruction complète de la plateforme après une indisponibilité majeure, avec rétablissement du service en **moins de 72 h**.
+      - **Refonte de Bitwarden** _(Interne — DSI)_ : mise en place d'une nouvelle architecture (SSO SAML 2.0, mapping Active Directory automatisé) et migration de **205 utilisateurs** via un cutover structuré, avec test PRA préalable et documentation (DAT/DEX/RACI).
+      - **Bastion PrivX** _(Interne — DSI)_ : conception d'une architecture sécurisée avec SSO OIDC, production des DAT/DEX et développement de tests automatisés pour valider la conformité avant mise en production.
+      - **Validation du PRA réseau** _(Pharma — Principes actifs)_ : test de bascule réelle du Direct Connect vers le VPN Site-to-Site et validation de toute la chaîne réseau (BGP, Transit Gateway, Cisco CSR, Route 53 Resolver).
+      - **Bootstrap Terraform sur AWS** _(Agro-industrie)_ : livraison d'une architecture de bootstrap sécurisée (dépendances CloudFormation), documentée en DAT/DEX et remise aux équipes.
+      - **Déploiement d'Amazon SES** _(Ingénierie industrielle)_ : configuration complète de l'envoi d'e-mails (DKIM, MAIL FROM, SMTP, IAM) jusqu'en production et rédaction d'un DEX pour l'autonomie du client.
+      - **Remédiation post-audit AWS** _(Assurance — Protection juridique)_ : mise en œuvre des actions correctives issues d'un audit fondé sur l'AWS Well-Architected Framework, adaptées au contexte du client.
+
+      **FinOps**
+
+      - **Analyse de facturation AWS Marketplace** _(Interne — Cloud Resell)_ : analyse d'une erreur de souscription et clarification du mécanisme de facturation auprès des équipes techniques, commerciales et de la direction.
+      - **Optimisation des coûts de sauvegarde** _(Géophysique)_ : comparaison des coûts de stockage et de remise en service d'un environnement de production pour éclairer les arbitrages du client.
+      - **Optimisation du Data Transfer AWS** _(Pharma — CDMO)_ : investigation des flux inter-régions, inter-AZ et Internet (AWS Cost Categories, Transit Gateway Flow Logs, Cost Explorer), révélant deux sources de surcoût : des sauvegardes inter-régions transitant inutilement par la chaîne d'inspection, ayant conduit à proposer une architecture optimisée avec VPC Interface Endpoint ; et un routage inter-AZ asymétrique via Gateway Load Balancer, corrigé avec le client avec une baisse des coûts démontrée.
+
+      **Outillage & Automatisation**
+
+      - **Structuration des offres** _(Interne — Cloud Resell)_ : rationalisation des offres Resell et Partner-Led Support, identification des tâches automatisables et formalisation des prestations et TJM associés.
+      - **Workflows ITSM** _(Interne — Cloud Resell)_ : création de workflows et de templates Resell et Partner-Led Support pour centraliser les demandes et préparer leur automatisation.
+      - **AutoStopRDS v2** _(Pharma — Principes actifs)_ : migration d'AWS Step Functions de JSONPath vers JSONata, avec réduction du nombre d'états et optimisation des performances et des coûts d'exécution.
+      - **Tableau de bord CloudWatch multi-comptes** _(Pharma — Principes actifs)_ : centralisation des métriques CloudWatch de la sauvegarde et du réseau (Transit Gateway, Direct Connect) sur un compte AWS unique.
     </Milestone>
   </Position>
 
