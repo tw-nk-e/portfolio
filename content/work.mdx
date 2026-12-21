@@ -13,40 +13,42 @@ import { Experience, Position, Milestone } from '../components/experience';
     company="TEAMWORK"
     start="2025-01"
   >
-    <Milestone year="2025">
+    <Milestone year="2025" collapsible>
       **Gouvernance & Sécurité**
 
-      - **Gouvernance des accès AWS** _(Interne — DSI)_ : proposition d'un nouveau modèle de gouvernance (suppression des backdoors, revue des habilitations par profil, désactivation des comptes inactifs et centralisation des accès) pour reprendre la maîtrise des accès persistants.
-      - **Sécurisation des accès IAM / STS** _(Interne — Cloud Resell)_ : standardisation des rôles et policies IAM et durcissement des politiques de confiance _AssumeRole_ (MFA obligatoire, restriction à l'organisation AWS, contrôle d'accès par attributs ABAC).
-      - **Migration CloudTrail vers Splunk Cloud** _(Pharma — Principes actifs)_ : accompagnement de la migration et contrôle des flux (volumétrie, configuration IAM SQS/S3) pour garantir l'intégrité et l'exhaustivité des journaux de sécurité.
+      - **Gouvernance des accès AWS** _(Interne — DSI)_ : proposition d'un modèle de gestion des accès centralisé sur un compte AWS unique via CI/CD, avec revue des habilitations par profil et désactivation automatique des comptes inactifs.
+      - **Sécurisation des accès IAM / STS** _(Interne — Cloud Resell)_ : standardisation des rôles IAM et durcissement des politiques de confiance _AssumeRole_ (MFA obligatoire, restriction à l'organisation AWS TeamWork et règles ABAC).
+      - **Migration de CloudTrail vers Splunk Cloud** _(Pharma — Principes actifs)_ : accompagnement du prestataire et vérification des permissions IAM sur S3 et SQS. Contrôle de l'intégrité et de l'exhaustivité des journaux de sécurité.
 
       **Architecture & Mise en œuvre**
 
-      - **Incident critique P1 Bitwarden** _(Interne — DSI)_ : reconstruction complète de la plateforme après une indisponibilité majeure, avec rétablissement du service en **moins de 72 h**.
-      - **Refonte de Bitwarden** _(Interne — DSI)_ : mise en place d'une nouvelle architecture (SSO SAML 2.0, mapping Active Directory automatisé) et migration de **205 utilisateurs** via un cutover structuré, avec test PRA préalable et documentation (DAT/DEX/RACI).
-      - **Bastion PrivX** _(Interne — DSI)_ : conception d'une architecture sécurisée avec SSO OIDC, production des DAT/DEX et développement de tests automatisés pour valider la conformité avant mise en production.
-      - **Validation du PRA réseau** _(Pharma — Principes actifs)_ : test de bascule réelle du Direct Connect vers le VPN Site-to-Site et validation de toute la chaîne réseau (BGP, Transit Gateway, Cisco CSR, Route 53 Resolver).
-      - **Bootstrap Terraform sur AWS** _(Agro-industrie)_ : livraison d'une architecture de bootstrap sécurisée (dépendances CloudFormation), documentée en DAT/DEX et remise aux équipes.
-      - **Déploiement d'Amazon SES** _(Ingénierie industrielle)_ : configuration complète de l'envoi d'e-mails (DKIM, MAIL FROM, SMTP, IAM) jusqu'en production et rédaction d'un DEX pour l'autonomie du client.
-      - **Remédiation post-audit AWS** _(Assurance — Protection juridique)_ : mise en œuvre des actions correctives issues d'un audit fondé sur l'AWS Well-Architected Framework, adaptées au contexte du client.
+      - **Incident critique P1 sur Bitwarden** _(Interne — DSI)_ : reconstruction complète de la plateforme et rétablissement du service en **moins de 72 h**.
+      - **Refonte de Bitwarden** _(Interne — DSI)_ : pilotage de la migration de **205 utilisateurs** après un test de reprise d'activité. Intégration du SSO SAML 2.0 et association automatisée des groupes Active Directory aux collections Bitwarden.
+      - **Bastion PrivX** _(Interne — DSI)_ : conception d'une architecture sécurisée avec SSO OIDC, rédaction des dossiers d'architecture et d'exploitation (DAT/DEX) et automatisation des tests de conformité avant mise en production.
+      - **Validation du PRA réseau** _(Pharma — Principes actifs)_ : bascule contrôlée d'AWS Direct Connect vers le VPN Site-to-Site de secours. Validation du routage BGP et de la chaîne réseau (Transit Gateway, Cisco CSR, Route 53 Resolver).
+      - **Bootstrap Terraform sur AWS** _(Agro-industrie)_ : provisionnement des prérequis via CloudFormation et séparation des rôles IAM de déploiement et d'accès au backend Terraform. Transfert de compétences aux équipes.
+      - **Déploiement d'Amazon SES** _(Ingénierie industrielle)_ : configuration et mise en production du service d'envoi d'e-mails (DKIM, MAIL FROM, SMTP, IAM) et rédaction du dossier d'exploitation.
+      - **Remédiation post-audit AWS Well-Architected** _(Assurance — Protection juridique)_ : priorisation des recommandations selon les enjeux métier du client, les contraintes de son architecture et le rapport coût-bénéfice de chaque mesure. Mise en œuvre des actions retenues.
 
       **FinOps**
 
-      - **Analyse de facturation AWS Marketplace** _(Interne — Cloud Resell)_ : analyse d'une erreur de souscription et clarification du mécanisme de facturation auprès des équipes techniques, commerciales et de la direction.
-      - **Optimisation des coûts de sauvegarde** _(Géophysique)_ : comparaison des coûts de stockage et de remise en service d'un environnement de production pour éclairer les arbitrages du client.
-      - **Optimisation du Data Transfer AWS** _(Pharma — CDMO)_ : investigation des flux inter-régions, inter-AZ et Internet (AWS Cost Categories, Transit Gateway Flow Logs, Cost Explorer), révélant deux sources de surcoût : des sauvegardes inter-régions transitant inutilement par la chaîne d'inspection, ayant conduit à proposer une architecture optimisée avec VPC Interface Endpoint ; et un routage inter-AZ asymétrique via Gateway Load Balancer, corrigé avec le client avec une baisse des coûts démontrée.
+      - **Optimisation des transferts de données AWS** _(Pharma — CDMO)_ : analyse des flux inter-régions, inter-AZ et vers Internet à l'aide d'AWS Cost Categories et des journaux de flux de Transit Gateway.
+        - **Flux inter-AZ** : correction avec le client d'un routage asymétrique via Gateway Load Balancer. **Baisse des coûts mesurée dans AWS Cost Explorer**.
+        - **Flux inter-régions** : identification de sauvegardes transitant par la chaîne d'inspection et une NAT Gateway. Proposition d'un accès direct à Amazon S3 via un VPC Interface Endpoint.
+      - **Stratégie de sauvegarde** _(Géophysique)_ : comparaison des coûts mensuels de stockage et des coûts de restauration de l'environnement de production pour guider le choix du client.
+      - **Facturation AWS Marketplace** _(Interne — Cloud Resell)_ : analyse d'une erreur de souscription et présentation du mécanisme de facturation aux équipes techniques et commerciales ainsi qu'à la direction.
 
       **Outillage & Automatisation**
 
-      - **Structuration des offres** _(Interne — Cloud Resell)_ : rationalisation des offres Resell et Partner-Led Support, identification des tâches automatisables et formalisation des prestations et TJM associés.
-      - **Workflows ITSM** _(Interne — Cloud Resell)_ : création de workflows et de templates Resell et Partner-Led Support pour centraliser les demandes et préparer leur automatisation.
-      - **AutoStopRDS v2** _(Pharma — Principes actifs)_ : migration d'AWS Step Functions de JSONPath vers JSONata, avec réduction du nombre d'états et optimisation des performances et des coûts d'exécution.
-      - **Tableau de bord CloudWatch multi-comptes** _(Pharma — Principes actifs)_ : centralisation des métriques CloudWatch de la sauvegarde et du réseau (Transit Gateway, Direct Connect) sur un compte AWS unique.
+      - **Supervision CloudWatch multi-comptes** _(Pharma — Principes actifs)_ : centralisation des métriques réseau et de sauvegarde Commvault dans plusieurs tableaux de bord sur un compte AWS dédié pour faciliter la détection des anomalies.
+      - **AutoStopRDS v2** _(Pharma — Principes actifs)_ : migration du workflow AWS Step Functions de JSONPath vers JSONata, avec réduction du nombre d'états, amélioration des performances et baisse des coûts d'exécution.
+      - **Structuration des offres Cloud** _(Interne — Cloud Resell)_ : formalisation des prestations et tarifs journaliers des offres Resell et Partner-Led Support. Identification des tâches automatisables.
+      - **Workflows ITSM** _(Interne — Cloud Resell)_ : création de deux workflows iTop et de modèles de collecte pour centraliser les demandes d'intégration des clients et préparer leur automatisation.
     </Milestone>
   </Position>
 
   <Position
-    title="Technical Leader Cloud"
+    title="Administrateur CloudOps"
     company="TEAMWROK"
     start="2022-01"
     end="2024-12"
