@@ -8,4 +8,4 @@ updates:
   - package-ecosystem: github-actions # The `uses:` lines of the workflows.
     directory: / # Repository root: Dependabot reads .github/workflows/ from it.
     schedule:
-      interval: weekly # Checks for new releases once a week.
+      interval: 'monthly' # Checks for new releases.
