@@ -164,7 +164,8 @@ too.
 ### `<Experience>`, `<Position>`, `<Milestone>`
 
 Professional experience as a vertical timeline: one card per position, and in
-each card what was done, year by year. Static HTML, no script.
+each card what was done, year by year. Static HTML; the only script is the
+"Voir plus" button of a `collapsible` milestone.
 
 ```mdx
 import { Experience, Position, Milestone } from '../components/experience';
@@ -178,17 +179,34 @@ import { Experience, Position, Milestone } from '../components/experience';
 </Experience>
 ```
 
-| Component   | Prop      | Purpose                                                                                                   |
-| ----------- | --------- | --------------------------------------------------------------------------------------------------------- |
-| `Position`  | `title`   | Job title, rendered as the card's `<h2>`                                                                  |
-| `Position`  | `company` | Optional, shown under the title                                                                           |
-| `Position`  | `start`   | `YYYY-MM` (or `YYYY`), displayed as `janv. 2025`                                                          |
-| `Position`  | `end`     | Same format. **Leave it out for the current position**: it then reads "aujourd'hui" and gets a filled dot |
-| `Milestone` | `year`    | Year label beside the text                                                                                |
+| Component   | Prop          | Purpose                                                                                                   |
+| ----------- | ------------- | --------------------------------------------------------------------------------------------------------- |
+| `Position`  | `title`       | Job title, rendered as the card's `<h2>`                                                                  |
+| `Position`  | `company`     | Optional, shown under the title                                                                           |
+| `Position`  | `start`       | `YYYY-MM` (or `YYYY`), displayed as `janv. 2025`                                                          |
+| `Position`  | `end`         | Same format. **Leave it out for the current position**: it then reads "aujourd'hui" and gets a filled dot |
+| `Milestone` | `year`        | Year label beside the text                                                                                |
+| `Milestone` | `collapsible` | Optional. Shows only the top of the year, faded out, with a "Voir plus" button that unfolds the rest      |
 
 List positions from the most recent down, and milestones the same way. The
 cards' titles are not in the page's table of contents: Nextra only lists the
 page's Markdown headings.
+
+`collapsible` is for a year long enough to bury the ones after it:
+
+```mdx
+<Milestone year="2025" collapsible>
+  ...
+</Milestone>
+```
+
+The whole text stays in the page (search engines, Pagefind, screen readers):
+the button only unclips it, with a height animation, and collapsing scrolls
+back to the top of the year. How much shows while collapsed is set by
+`--read-more-peek`, at the top of
+[`components/read-more.module.css`](../components/read-more.module.css). The
+same `<ReadMore>` wrapper works on its own in any MDX page, imported from
+`../components/read-more`.
 
 ## Nextra components
 
