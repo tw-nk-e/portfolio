@@ -1,0 +1,109 @@
+/*
+ * "Voir plus" disclosure, see read-more.jsx.
+ *
+ * Colours: the timeline's violets (experience.module.css), so the button reads
+ * as part of the card it sits in.
+ */
+
+/*
+ * Registered so it can transition: the fade melts away as the panel opens
+ * instead of snapping off on the click. An unregistered custom property only
+ * ever jumps.
+ */
+@property --read-more-fade {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.root {
+  /*
+   * The one knob: how much of the content shows while collapsed. 14rem is
+   * eight lines of a milestone, enough to see what the section is about.
+   */
+  --read-more-peek: 14rem;
+
+  min-width: 0; /* a grid item, like the .body it wraps */
+}
+
+/*
+ * `mask-image` rather than a gradient overlay: the card is translucent over the
+ * star field, so no solid colour could match what is behind it. The mask fades
+ * the text itself to transparent.
+ *
+ * `overflow-y: clip`, not `hidden`: a hidden box can still be scrolled
+ * (find-in-page does it), which would shift the text inside the clipped area.
+ * And `clip` leaves the x axis visible, so list markers and focus rings are
+ * not cut.
+ */
+.panel {
+  --read-more-fade: 5rem;
+
+  max-height: var(--read-more-peek);
+  overflow-y: clip;
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - var(--read-more-fade)),
+    transparent
+  );
+  transition: --read-more-fade 0.3s ease;
+  /* Where collapsing scrolls the section back to: below Nextra's navbar. */
+  scroll-margin-top: calc(var(--nextra-navbar-height, 64px) + 3rem);
+}
+
+.panel[data-open] {
+  --read-more-fade: 0px;
+  max-height: none;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  color: #a78bfa;
+  cursor: pointer;
+  text-underline-offset: 4px;
+  transition: color 0.15s ease;
+}
+
+.toggle:hover {
+  color: #c4b5fd;
+  text-decoration: underline;
+}
+
+.toggle:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid #8b5cf6;
+  outline-offset: 3px;
+}
+
+.chevron {
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 0.3s ease;
+}
+
+.toggle[aria-expanded='true'] .chevron {
+  rotate: 180deg;
+}
+
+/* The JS skips the height animation too, see read-more.jsx. */
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .chevron {
+    transition: none;
+  }
+}

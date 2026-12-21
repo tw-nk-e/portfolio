@@ -1,3 +1,4 @@
+import { ReadMore } from './read-more';
 import styles from './experience.module.css';
 
 /**
@@ -11,10 +12,11 @@ import styles from './experience.module.css';
  *     </Position>
  *   </Experience>
  *
- * Server components only: rendered to static HTML at build time, no script
- * shipped. Real ordered lists and <time> elements, so the chronology is
- * there for screen readers, search engines and the Pagefind index, not just
- * drawn.
+ * Server components, rendered to static HTML at build time. The only script
+ * is the "Voir plus" button of a `collapsible` milestone (read-more.jsx), and
+ * even then the whole text is in the HTML. Real ordered lists and <time>
+ * elements, so the chronology is there for screen readers, search engines
+ * and the Pagefind index, not just drawn.
  *
  * Positions render their own <h2>, so they do not show in Nextra's table of
  * contents, which only knows the Markdown headings of the page.
@@ -80,14 +82,21 @@ export function Position({ title, company, start, end, children }) {
   );
 }
 
-/** One year of a position. Its content is plain MDX: text, lists, links. */
-export function Milestone({ year, children }) {
+/**
+ * One year of a position. Its content is plain MDX: text, lists, links.
+ *
+ * - `year`
+ * - `collapsible` for a long year: only its top shows, faded out, with a
+ *   "Voir plus" button that unfolds the rest
+ */
+export function Milestone({ year, collapsible = false, children }) {
+  const Body = collapsible ? ReadMore : 'div';
   return (
     <li className={styles.milestone}>
       <time className={styles.year} dateTime={String(year)}>
         {year}
       </time>
-      <div className={styles.body}>{children}</div>
+      <Body className={styles.body}>{children}</Body>
     </li>
   );
 }
