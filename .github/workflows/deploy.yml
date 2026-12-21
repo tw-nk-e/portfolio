@@ -81,10 +81,13 @@ jobs:
         id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       # Installs exactly what package-lock.json lists.
-      # --no-audit: the audit job already ran it;
-      # --no-fund: hides the funding message.
+      # --no-audit: the audit job checks vulnerabilities.
+      # --strict-allow-scripts: fails if a dependency has install scripts
+      #   not approved in package.json (npm install-scripts approve <pkg>).
       - name: Install dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm ci --no-audit --strict-allow-scripts
+      - name: Verify package signatures
+        run: npm audit signatures
       - name: Build
         run: npm run build
         env:
