@@ -17,15 +17,20 @@ import styles from './image-right.module.css';
  * and it adds the GitHub Pages sub-path to the URL by itself — the `asset()`
  * helper of cert-card.jsx is not needed here.
  *
- * - `alt`   required; `""` for a purely decorative image
- * - `width` displayed width in px, defaults to 240; the height follows the
- *           image's own proportions
+ * - `alt`      required; `""` for a purely decorative image
+ * - `width`    displayed width in px, defaults to 240; the height follows the
+ *              image's own proportions
+ * - `priority` for an image seen without scrolling: fetched first and right
+ *              away. Otherwise Next loads it lazily, once the page is laid out,
+ *              which delays the Largest Contentful Paint when it is the
+ *              largest thing on screen.
  */
-export function ImageRight({ src, alt, width = 240 }) {
+export function ImageRight({ src, alt, width = 240, priority = false }) {
   return (
     <Image
       src={src}
       alt={alt}
+      priority={priority}
       className={styles.image}
       style={{ '--image-width': `${width}px` }}
     />

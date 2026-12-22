@@ -152,17 +152,23 @@ import photo from '../public/img/photo.jpg';
 The paragraphs that follow wrap around the image.
 ```
 
-| Prop    | Default | Purpose                                              |
-| ------- | ------- | ---------------------------------------------------- |
-| `src`   | —       | The image, as a static `import` (not a path string)  |
-| `alt`   | —       | Text alternative; `""` for a purely decorative image |
-| `width` | `240`   | Displayed width in px, capped at 40% of the column   |
+| Prop       | Default | Purpose                                              |
+| ---------- | ------- | ---------------------------------------------------- |
+| `src`      | —       | The image, as a static `import` (not a path string)  |
+| `alt`      | —       | Text alternative; `""` for a purely decorative image |
+| `width`    | `240`   | Displayed width in px, capped at 40% of the column   |
+| `priority` | `false` | `true` when seen without scrolling: loaded at once   |
 
 Unlike `<Certifications>`, `src` is **imported**, not written as a path: Next
 reads the file's real size at build time (no layout shift while it loads) and
 adds the GitHub Pages prefix by itself. Place the component **just before** the
 text it should sit beside; a heading that comes right after it wraps around it
 too.
+
+Add `priority` to an image seen without scrolling, such as a portrait at the
+top of a page: it is then fetched first and right away. Without it, the image
+loads lazily, only once the browser has laid the page out, which delays the
+moment the page looks complete.
 
 ### `<Experience>`, `<Position>`, `<Milestone>`
 
