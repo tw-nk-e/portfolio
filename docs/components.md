@@ -74,6 +74,9 @@ Without `loop`, the list plays through **once** in full and then stops. Every
 phrase is present in the HTML for screen readers and for the search index,
 including those not yet typed out.
 
+The typing pauses when the visitor is away, like every animation of the site:
+see [Animations pause when nobody is there](#animations-pause-when-nobody-is-there).
+
 ### `<RevealFx>`
 
 The reveal animation the `Hero` is built on: a left-to-right wipe, a light blur
@@ -207,6 +210,22 @@ back to the top of the year. How much shows while collapsed is set by
 [`components/read-more.module.css`](../components/read-more.module.css). The
 same `<ReadMore>` wrapper works on its own in any MDX page, imported from
 `../components/read-more`.
+
+## Animations pause when nobody is there
+
+After five minutes without any input on a tab left in front — no mouse move,
+tap, key, wheel or scroll — every animation of the site holds where it stands:
+the star field behind every page, the `<Typewriter>`, and all CSS animations
+(the `<Hero>` badge, the typewriter's cursor). The next input, or coming back
+to the tab, resumes them from there. A tab in the background needs none of
+this: the browser already stops drawing it.
+
+- The signal lives in [`components/idle.js`](../components/idle.js). The delay
+  is `IDLE_MS`, at the top of the file.
+- A CSS animation needs nothing: the `html[data-idle]` rule in
+  [`app/globals.css`](../app/globals.css) pauses them all.
+- A scripted animation subscribes with `onIdleChange(callback)` and stops
+  scheduling while `isIdle()` is true. `<Typewriter>` is a short example.
 
 ## Nextra components
 

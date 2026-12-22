@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { isIdle, onIdleChange } from './idle';
 import styles from './typewriter.module.css';
 
 /**
@@ -16,6 +17,10 @@ import styles from './typewriter.module.css';
  *
  * React only ever renders `<span ref>` with no children, so it has nothing to
  * reconcile inside it and leaves our text node alone.
+ *
+ * Once nobody has touched the page for five minutes (see idle.js), the typing
+ * holds where it stands, and the next input resumes it. The cursor's pulse is
+ * a CSS animation: app/globals.css pauses it on the same signal.
  *
  * - `text`        a string, or a list of strings to cycle through
  * - `speed`       ms per character while typing
@@ -57,8 +62,15 @@ export function Typewriter({
     let phrase = 0;
     let count = 0;
     let erasing = false;
+    let parked = false; // held while the visitor is away
 
     const step = () => {
+      // Nobody at the page: leave the line as it is until they come back.
+      if (isIdle()) {
+        parked = true;
+        return;
+      }
+
       const current = list[phrase];
 
       if (!erasing) {
@@ -87,11 +99,21 @@ export function Typewriter({
       timer = setTimeout(step, erasing ? deleteSpeed : speed);
     };
 
+    const offIdle = onIdleChange((idle) => {
+      if (idle || !parked) return;
+      parked = false;
+      step();
+    });
+
     node.textContent = '';
     timer = setTimeout(step, speed);
 
-    // One timer alive at a time, and it dies with the effect.
-    return () => clearTimeout(timer);
+    // One timer alive at a time, and it dies with the effect, as does the idle
+    // subscription.
+    return () => {
+      clearTimeout(timer);
+      offIdle();
+    };
   }, [key, speed, deleteSpeed, delay, loop]);
 
   return (

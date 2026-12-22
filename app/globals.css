@@ -18,3 +18,19 @@ body {
   position: relative;
   z-index: 0;
 }
+
+/*
+ * Nobody has touched the page for five minutes (see components/idle.js):
+ * every CSS animation holds where it stands. The typewriter's cursor, the hero
+ * badge's border, and any added later: even one the compositor runs on its own
+ * keeps the GPU drawing frames for no one. Scripted animations listen to the
+ * same signal.
+ *
+ * `!important` because each animation is declared in its own module: this rule
+ * should win without having to match their specificity.
+ */
+html[data-idle] *,
+html[data-idle] *::before,
+html[data-idle] *::after {
+  animation-play-state: paused !important;
+}

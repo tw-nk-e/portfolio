@@ -28,6 +28,7 @@
  */
 
 import { useEffect, useRef } from 'react';
+import { isIdle, onIdleChange } from './idle';
 import styles from './space-backdrop.module.css';
 
 /**
@@ -56,7 +57,13 @@ import styles from './space-backdrop.module.css';
  *   whole sky on every `resize`.
  * - Idle when unseen. The loop stops while the backdrop is hidden (forced
  *   colours mode, see the CSS), and the browser already pauses it in a
- *   background tab.
+ *   background tab. It also stops once nobody has touched the page for five
+ *   minutes (see idle.js), and the next input resumes it where it left off.
+ * - 30 fps while only the twinkle moves. Every frame costs the GPU a repaint
+ *   of the whole canvas, and at 30 fps a star's opacity still changes by 0.02
+ *   at most from one frame to the next: no eye tells it from 60. Shooting
+ *   stars and the parallax, which would show the difference, get every frame
+ *   the screen offers.
  * - `prefers-reduced-motion`: one still frame, no parallax, no shooting star.
  * - Parallax follows a mouse or a pen only. On touch it would jolt the sky on
  *   every tap.
@@ -81,6 +88,9 @@ const SHOOTING_FADE = 0.015; // life lost per frame, out of 1
 const SHOOTING_MARGIN = 100; // px past the edge before one is dropped
 
 const FRAME_MS = 1000 / 60;
+const CALM_FRAME_MS = 1000 / 30; // while only the twinkle moves, see loop()
+const FRAME_SLACK = 1; // ms: rAF timestamps jitter a little around the vsync
+const SETTLED = 0.05; // px of parallax left to ease: below that, it is still
 const MAX_STEP = 3; // frames: caps the catch-up after a stall
 const MAX_DPR = 2;
 const TAU = Math.PI * 2;
@@ -148,6 +158,7 @@ export function SpaceBackdrop() {
     let pointer = { x: 0, y: 0 }; // where the parallax is heading
     let offset = { x: 0, y: 0 }; // where it is, eased towards `pointer`
     let visible = false;
+    let idle = isIdle(); // nobody at the page for a while, see idle.js
     let frameId = 0;
     let lastTime = 0;
 
@@ -220,18 +231,32 @@ export function SpaceBackdrop() {
       }
     }
 
+    /** Nothing moving but the twinkle, which looks the same at 30 fps. */
+    function isCalm() {
+      return (
+        !shootingStars.length &&
+        Math.abs(pointer.x - offset.x) < SETTLED &&
+        Math.abs(pointer.y - offset.y) < SETTLED
+      );
+    }
+
     function loop(now) {
+      frameId = requestAnimationFrame(loop);
+      // Calm: skip this vsync if the last frame is too recent. Everything is
+      // time-based, so skipping changes the cadence, never the speed.
+      if (isCalm() && now - lastTime < CALM_FRAME_MS - FRAME_SLACK) return;
       // rAF's timestamp can sit a hair before the performance.now() taken in
       // start(), hence the floor at 0.
       const elapsed = Math.max(0, (now - lastTime) / FRAME_MS);
       lastTime = now;
       step(Math.min(elapsed, MAX_STEP));
       draw();
-      frameId = requestAnimationFrame(loop);
     }
 
     function start() {
-      if (frameId || !visible || !width || reducedMotion.matches) return;
+      if (frameId || idle || !visible || !width || reducedMotion.matches) {
+        return;
+      }
       lastTime = performance.now();
       frameId = requestAnimationFrame(loop);
     }
@@ -292,6 +317,13 @@ export function SpaceBackdrop() {
     visibility.observe(canvas);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     reducedMotion.addEventListener('change', onMotionChange);
+    // Nobody at the page: the sky freezes on its last frame. On their return
+    // it carries on from there, start() resetting the clock.
+    const offIdle = onIdleChange((value) => {
+      idle = value;
+      if (idle) stop();
+      else start();
+    });
 
     return () => {
       stop();
@@ -299,6 +331,7 @@ export function SpaceBackdrop() {
       visibility.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
       reducedMotion.removeEventListener('change', onMotionChange);
+      offIdle();
     };
   }, []);
 
