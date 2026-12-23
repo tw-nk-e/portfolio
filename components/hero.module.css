@@ -159,13 +159,34 @@
   text-wrap: balance;
 }
 
+/*
+ * The padding is room, not spacing. RevealFx leaves its mask on for good, and
+ * a mask hides whatever lies outside the element's box: without it, the
+ * button's hover shadow (14px above, 26px below) and its focus ring would be
+ * cut off flat at the top and bottom. The margins take the padding back, so
+ * the button sits exactly where a bare `margin-top: 1.75rem` put it.
+ */
 .actions {
   display: flex;
   justify-content: center;
-  margin-top: 1.75rem;
+  margin: 0.75rem 0 -1.75rem;
+  padding: 1rem 0 1.75rem;
 }
 
+/*
+ * Sized by its content, like the badge: no fixed height or width, the padding
+ * wraps the label. Changing `font-size` alone resizes the whole button, chevron
+ * included.
+ *
+ * `position`, `isolation` and `overflow` serve the gloss sweep (see
+ * .button::before): the first two let it sit at z-index -1, under the label but
+ * not under the page; the third clips it to the pill. The focus ring is drawn
+ * outside and is not clipped.
+ */
 .button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   /* No gap: the arrow carries its own margin so the spacing animates with it. */
@@ -179,12 +200,14 @@
   text-decoration: none;
   transition:
     box-shadow 0.15s ease,
-    border-color 0.15s ease;
+    border-color 0.15s ease,
+    scale 0.15s ease-out;
 }
 
 /*
  * No lift on hover. It stays responsive — it is a link, it has to answer the
- * pointer — but nothing moves: border and shadow shift, and the arrow slides.
+ * pointer — but nothing moves: border and shadow shift, the arrow slides and a
+ * gloss sweeps across.
  */
 .button:hover {
   border-color: #d1d5db;
@@ -201,10 +224,14 @@
  * element; `:hover` does the same with no JavaScript at all.
  *
  * Timing is Once UI's own: --transition-duration-micro-medium (0.2s) eased.
+ *
+ * Sizes in em, so the chevron follows the label's size: Once UI's 1rem span,
+ * 0.5rem head and 0.45rem gap beside 0.95rem text, in proportion.
  */
 .arrow {
-  --arrow-span: 1rem;
-  --arrow-head: 0.5rem;
+  --arrow-span: 1.05em;
+  --arrow-head: 0.53em;
+  --arrow-gap: 0.47em;
   --arrow-thickness: 1.5px;
 
   position: relative;
@@ -237,7 +264,7 @@
 .button:hover .arrow,
 .button:focus-visible .arrow {
   width: var(--arrow-span);
-  margin-left: 0.45rem;
+  margin-left: var(--arrow-gap);
 }
 
 .button:hover .arrow::before,
@@ -250,6 +277,105 @@
 .button:focus-visible .arrow::after {
   width: var(--arrow-head);
   transform: rotate(-45deg);
+}
+
+/*!
+ * The gloss sweep below is adapted from "Sparkle Shimmer Button" by
+ * abushaidislam7 on 21st.dev:
+ * https://21st.dev/@abushaidislam7/components/sparkle-shimmer-button
+ *
+ * MIT License
+ *
+ * Copyright (c) abushaidislam7
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+/*
+ * Two diagonal gloss bars (7px and 2px wide, 3px apart, tilted 26°), drawn as
+ * one gradient across the whole pill, then slid from one side to the other on
+ * hover or keyboard focus. At ±90% of the pill's width they lie wholly outside
+ * it, so the rest state shows nothing. Built for the dark theme, the only one
+ * the site uses: on the light theme's white pill they would not show.
+ *
+ * 116deg is 90deg (upright bars) plus the 26° tilt. Stops in px along a tilted
+ * gradient are measured across the bars, so the widths stay exact. Each edge is
+ * softened by half a pixel: a hard stop on a diagonal comes out jagged.
+ *
+ * Nothing runs at rest, and only `transform` and `opacity` move: the
+ * compositor plays the sweep with no layout and no repaint.
+ */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    116deg,
+    transparent calc(50% - 6.5px),
+    rgba(255, 255, 255, 0.9) calc(50% - 6px) calc(50% + 0.5px),
+    transparent calc(50% + 1px) calc(50% + 3.5px),
+    rgba(255, 255, 255, 0.7) calc(50% + 4px) calc(50% + 5.5px),
+    transparent calc(50% + 6px)
+  );
+  opacity: 0;
+  transform: translateX(-90%);
+  pointer-events: none;
+}
+
+/*
+ * Motion only for those who have not asked for stillness: under
+ * `prefers-reduced-motion: reduce` there is no sweep and no shrink.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .button:is(:hover, :focus-visible)::before {
+    animation: gloss-sweep 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Pressed: a slight shrink, felt as the click lands. It delays nothing. */
+  .button:active {
+    scale: 0.96;
+  }
+}
+
+@keyframes gloss-sweep {
+  from {
+    opacity: 0;
+    transform: translateX(-90%);
+  }
+
+  14%,
+  84% {
+    opacity: 0.96;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(90%);
+  }
+}
+
+/* Forced colours paint a plain button: the sweep would only be noise. */
+@media (forced-colors: active) {
+  .button::before {
+    display: none;
+  }
 }
 
 /* Dark theme: Nextra sets the `dark` class on <html> */
@@ -277,8 +403,9 @@
 }
 
 /*
- * The arrow still appears — it is an affordance, not decoration — but without
- * the sweep.
+ * The arrow still appears — it is an affordance, not decoration — but at once,
+ * without sliding open. (The gloss sweep and the press shrink are already left
+ * out above.)
  */
 @media (prefers-reduced-motion: reduce) {
   .arrow,

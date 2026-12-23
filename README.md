@@ -167,11 +167,17 @@ biography, project descriptions, images, logo and the name "Maxime DEVOULX" —
 is © Maxime DEVOULX, all rights reserved, and is **not** covered by the above
 license. Please replace it with your own if you reuse this project.
 
-**Third-party code**: the site backdrop (`components/space-backdrop.jsx` and
-its stylesheet) is adapted from
-[Space Login](https://21st.dev/@naturaldoc/components/space-login) by
-naturaldoc, under the MIT License. Its notice is kept at the top of the file
-and covers those parts.
+**Third-party code**, under the MIT License. Each notice is kept in the file
+and covers only the adapted parts:
+
+- the site backdrop (`components/space-backdrop.jsx` and its stylesheet),
+  adapted from
+  [Space Login](https://21st.dev/@naturaldoc/components/space-login) by
+  naturaldoc; notice at the top of the file;
+- the gloss sweep of the hero button (in `components/hero.module.css`),
+  adapted from
+  [Sparkle Shimmer Button](https://21st.dev/@abushaidislam7/components/sparkle-shimmer-button)
+  by abushaidislam7; notice just above the rules it covers.
 
 > This project is source-available, not open source: unlike an OSI-approved
 > open source license, the PolyForm Noncommercial License restricts commercial

@@ -33,7 +33,7 @@ import { Hero } from '../components/hero';
 | `headline` | text or JSX       | Renders the page's `<h1>`                               |
 | `subline`  | text or JSX       | Tagline under the headline                              |
 | `badge`    | text or JSX       | Pill with an animated border. Decorative, not clickable |
-| `cta`      | `{ label, href }` | Button with a chevron that draws itself on hover        |
+| `cta`      | `{ label, href }` | Button: a chevron draws itself, a gloss sweeps on hover |
 
 > [!WARNING]
 > `Hero` **produces the page's `<h1>`**. Do not write a Markdown `# Title`
