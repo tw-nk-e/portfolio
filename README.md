@@ -37,7 +37,7 @@ If the build acts up, delete everything generated, then run the
 [Getting started](#getting-started) commands again:
 
 ```bash
-rm -rf .next node_modules out public/_pagefind
+rm -rf .next node_modules out public/_pagefind .husky/_
 ```
 
 ## Reusing this project
