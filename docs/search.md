@@ -10,13 +10,13 @@ there is no index until a build has run, and nothing is needed at runtime.
 
 ## What is in place
 
-| File | Role |
-| --- | --- |
-| `package.json` | `pagefind` as a `devDependency`, plus the `postbuild` / `search:*` scripts |
-| `next.config.mjs` | `search: { codeblocks: false }` |
-| `site.config.js` | `search`: the French labels of the search box |
-| `app/layout.jsx` | `<Search {...site.search}>` |
-| `.gitignore` | `/public/_pagefind/` (generated index, never committed) |
+| File              | Role                                                                       |
+| ----------------- | -------------------------------------------------------------------------- |
+| `package.json`    | `pagefind` as a `devDependency`, plus the `postbuild` / `search:*` scripts |
+| `next.config.mjs` | `search: { codeblocks: false }`                                            |
+| `site.config.js`  | `search`: the French labels of the search box                              |
+| `app/layout.jsx`  | `<Search {...site.search}>`                                                |
+| `.gitignore`      | `/public/_pagefind/` (generated index, never committed)                    |
 
 ### The crux: two copies of the index
 
@@ -25,7 +25,7 @@ site read from different places:
 
 - **`npm run dev`** serves static files out of `public/` -> it needs
   `public/_pagefind/`
-- **the static export** (`out/`) is produced by `next build`, so *before* the
+- **the static export** (`out/`) is produced by `next build`, so _before_ the
   index exists -> it needs `out/_pagefind/`, written afterwards
 
 Hence the double pass in `search:index`:
@@ -73,7 +73,7 @@ Search is then available at <http://localhost:3000>.
 > [!IMPORTANT]
 >
 > The index is a **snapshot of the last build**. In development, editing an MDX
-> page updates the page live but *not* the search results. Run `npm run build`
+> page updates the page live but _not_ the search results. Run `npm run build`
 > again — or just `npm run search:index` — to reindex.
 
 With no index, `next dev` returns 404 on `/_pagefind/pagefind.js`: the search
@@ -94,7 +94,7 @@ This is the one genuine trap in the setup. Two separate paths are involved:
 1. **Loading the bundle.** Nextra calls
    `addBasePath('/_pagefind/pagefind.js')`, so Next prefixes the `basePath`
    itself -> `/mon-portfolio/_pagefind/pagefind.js`. And because the path ends
-   in a file extension, `trailingSlash: true` does *not* append a trailing
+   in a file extension, `trailingSlash: true` does _not_ append a trailing
    slash — which would break the import.
 2. **The result URLs.** With `output: 'export'`, Next writes into `out/`
    **without** nesting it under the `basePath`. Pagefind therefore produces
@@ -113,8 +113,8 @@ HTML markup used for indexing:
 
 ```js filename="next.config.mjs"
 const withNextra = nextra({
-  search: { codeblocks: false } // <pre> tagged data-pagefind-ignore
-})
+  search: { codeblocks: false }, // <pre> tagged data-pagefind-ignore
+});
 ```
 
 - `search: { codeblocks: false }` — indexes prose, ignores code blocks. This is
@@ -131,11 +131,11 @@ To remove the search box entirely: `<Layout search={null} ...>` in
 
 ## Versions
 
-| Package | Version | Note |
-| --- | --- | --- |
-| `pagefind` | `1.5.2` (pinned) | Exact version, no `^`: the binary is downloaded from npm, so drift is worth avoiding |
-| `nextra` / `nextra-theme-docs` | `4.5.1` | Pagefind is *not* a Nextra dependency, just an index producer |
-| Node | 24 LTS (CI) / ≥ 18.18 | `pagefind` ships binaries for linux-x64, darwin-arm64, windows-x64… |
+| Package                        | Version               | Note                                                                                 |
+| ------------------------------ | --------------------- | ------------------------------------------------------------------------------------ |
+| `pagefind`                     | `1.5.2` (pinned)      | Exact version, no `^`: the binary is downloaded from npm, so drift is worth avoiding |
+| `nextra` / `nextra-theme-docs` | `4.5.1`               | Pagefind is _not_ a Nextra dependency, just an index producer                        |
+| Node                           | 24 LTS (CI) / ≥ 18.18 | `pagefind` ships binaries for linux-x64, darwin-arm64, windows-x64…                  |
 
 Pagefind is a **build-time** tool only: nothing is added to the production
 dependencies, and what ships is plain static files (compressed JSON plus

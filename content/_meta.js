@@ -16,18 +16,18 @@ export default {
     // display: 'hidden',
     title: 'PROFILE',
     theme: { toc: false, breadcrumb: false },
-    type: 'page'
+    type: 'page',
   },
   work: {
     // display: 'hidden',
     title: 'EXPÉRIENCE',
     theme: { toc: false, breadcrumb: false },
-    type: 'page'
+    type: 'page',
   },
   certification: {
     // display: 'hidden',
     title: 'CERTIFICATION',
     theme: { toc: false, breadcrumb: false },
-    type: 'page'
-  }
-}
+    type: 'page',
+  },
+};
