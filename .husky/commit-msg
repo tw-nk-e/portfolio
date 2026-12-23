@@ -1,0 +1,4 @@
+# Check the commit message against Conventional Commits (commitlint.config.js);
+# a failure aborts the commit. `$1` is the file git wrote the message to.
+# `--no`: fail instead of downloading commitlint if it is not installed.
+npx --no -- commitlint --edit "$1"

@@ -1,0 +1,3 @@
+# Format the staged files before committing (rules: lint-staged.config.js).
+# `--no`: fail instead of downloading lint-staged if it is not installed.
+npx --no -- lint-staged

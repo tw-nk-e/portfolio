@@ -11,7 +11,13 @@
     "postbuild": "npm run search:index",
     "search:index": "npm run search:clean && pagefind --site out --output-path out/_pagefind && pagefind --site out --output-path public/_pagefind",
     "predev": "node -e \"require('fs').existsSync('public/_pagefind')||console.warn('\\n[search] Index Pagefind absent: run npm run build once to enable development mode.\\n')\"",
-    "dev": "next dev --turbopack"
+    "dev": "next dev --turbopack",
+    "prepare": "husky"
+  },
+  "config": {
+    "commitizen": {
+      "path": "@commitlint/cz-commitlint"
+    }
   },
   "dependencies": {
     "next": "^15.5.0",
@@ -24,6 +30,13 @@
     "postcss": "^8.5.26"
   },
   "devDependencies": {
-    "pagefind": "1.5.2"
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@commitlint/cz-commitlint": "^21.3.0",
+    "commitizen": "^4.3.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "pagefind": "1.5.2",
+    "prettier": "^3.10.3"
   }
 }
