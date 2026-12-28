@@ -15,13 +15,13 @@ import { Callout } from 'nextra/components';
     start="2025-01"
   >
     <Milestone year="2025" collapsible>
-      **Architecture & Mise en œuvre**
+      **Architecture & Mise en oeuvre**
 
       - **Incident critique P1 sur Bitwarden** _(Interne — DSI)_ : gestionnaire de mots de passe totalement indisponible après une défaillance critique. Reconstruction complète en urgence et service rétabli en **moins de 72 h**.
       - **Refonte de Bitwarden** _(Interne — DSI)_ : nouvelle architecture déployée en parallèle de l'ancienne, avec SSO SAML 2.0 et association automatisée des groupes Active Directory aux collections Bitwarden. **205 utilisateurs migrés** avec **15 minutes d'interruption**, après un test de reprise d'activité. RACI et dossier d'exploitation livrés pour répondre aux exigences **ISO 27001**.
       - **Bastion PrivX** _(Interne — DSI)_ : conception et mise en production d'une architecture sécurisée avec SSO OIDC, pour **une trentaine d'utilisateurs et une vingtaine de serveurs**. Automatisation des tests de conformité et rédaction des dossiers d'architecture et d'exploitation (DAT/DEX).
       - **Validation du PRA réseau** _(Pharma — Production)_ : coupure volontaire d'AWS Direct Connect pour tester en conditions réelles la bascule vers le VPN Site-to-Site de secours. Validation complète du routage BGP et de la chaîne réseau (Transit Gateway, routeurs Cisco, Route 53 Resolver).
-      - **Remédiation post-audit AWS Well-Architected** _(Assurance)_ : mise en œuvre et suivi de plusieurs remédiations, priorisées selon les enjeux métier du client, les contraintes de son architecture et le rapport coût-bénéfice de chaque mesure.
+      - **Remédiation post-audit AWS Well-Architected** _(Assurance)_ : mise en oeuvre et suivi de plusieurs remédiations, priorisées selon les enjeux métier du client, les contraintes de son architecture et le rapport coût-bénéfice de chaque mesure.
       - **Bootstrap Terraform sur AWS** _(Agro-industrie)_ : provisionnement des prérequis via CloudFormation et séparation des rôles IAM de déploiement et d'accès au backend Terraform. Documentation (DAT/DEX) et transfert de compétences pour rendre les équipes autonomes.
       - **Déploiement sécurisé d'Amazon SES** _(Ingénierie industrielle)_ : signature DKIM avec des clés propres au client (BYODKIM), domaine MAIL FROM personnalisé pour l'alignement DMARC et chiffrement TLS obligatoire. Authentification SPF et DKIM vérifiée dans les en-têtes des e-mails reçus. Suivi des rejets, plaintes et retards de livraison via EventBridge et CloudWatch Logs.
 
@@ -55,7 +55,7 @@ import { Callout } from 'nextra/components';
     end="2024-12"
   >
     <Milestone year="2024" collapsible>
-      **Architecture & Mise en œuvre**
+      **Architecture & Mise en oeuvre**
 
       - **Préparation de la migration Terraform 0.11 vers 1.5.7** _(Pharma — Grand groupe)_ : intervention sur une plateforme gérant **plus de 300 comptes AWS**, avec **une centaine de modules Terraform** à migrer (un dépôt GitHub par module).
         - **Migration des modules** : POC validé en sandbox et rédaction du dossier d'exploitation (DEX) pour déléguer la migration de l'ensemble des modules à une équipe offshore. Revue de code et remédiation de modules critiques, indispensables à la livraison d'un compte AWS.
@@ -77,7 +77,7 @@ import { Callout } from 'nextra/components';
       **Outillage & Automatisation**
 
       - **AutoStopRDS** _(Pharma — Production)_ : création d'un outil d'arrêt automatique des instances Amazon RDS ciblées par tag, sur plusieurs comptes AWS. Planification via EventBridge, notifications via SNS et appels directs aux API AWS depuis Step Functions, sans Lambda à maintenir.
-      - **Mise en place de l'offre Partner-Led Support** _(Interne — Cloud Resell)_ : formation et documentation, puis mise en œuvre opérationnelle de l'offre.
+      - **Mise en place de l'offre Partner-Led Support** _(Interne — Cloud Resell)_ : formation et documentation, puis mise en oeuvre opérationnelle de l'offre.
       - **AWS Health et iTop** _(Interne — Cloud Resell)_ : rédaction du cahier des charges destiné aux équipes de développement pour l'offre Partner-Led Support. Modélisation des appels API et définition des règles de création et de mise à jour des tickets selon le cycle de vie des événements.
     </Milestone>
     <Milestone year="2023">
