@@ -14,35 +14,35 @@ import { Experience, Position, Milestone } from '../components/experience';
     start="2025-01"
   >
     <Milestone year="2025" collapsible>
-      **Gouvernance & Sécurité**
-
-      - **Gouvernance des accès AWS** _(Interne — DSI)_ : proposition d'un modèle de gestion des accès centralisé sur un compte AWS unique via CI/CD, avec revue des habilitations par profil et désactivation automatique des comptes inactifs.
-      - **Sécurisation des accès IAM / STS** _(Interne — Cloud Resell)_ : standardisation des rôles IAM et durcissement des politiques de confiance _AssumeRole_ (MFA obligatoire, restriction à l'organisation AWS TeamWork et règles ABAC).
-      - **Migration de CloudTrail vers Splunk Cloud** _(Pharma — Principes actifs)_ : accompagnement du prestataire et vérification des permissions IAM sur S3 et SQS. Contrôle de l'intégrité et de l'exhaustivité des journaux de sécurité.
-
       **Architecture & Mise en œuvre**
 
-      - **Incident critique P1 sur Bitwarden** _(Interne — DSI)_ : reconstruction complète de la plateforme et rétablissement du service en **moins de 72 h**.
-      - **Refonte de Bitwarden** _(Interne — DSI)_ : pilotage de la migration de **205 utilisateurs** après un test de reprise d'activité. Intégration du SSO SAML 2.0 et association automatisée des groupes Active Directory aux collections Bitwarden.
-      - **Bastion PrivX** _(Interne — DSI)_ : conception d'une architecture sécurisée avec SSO OIDC, rédaction des dossiers d'architecture et d'exploitation (DAT/DEX) et automatisation des tests de conformité avant mise en production.
-      - **Validation du PRA réseau** _(Pharma — Principes actifs)_ : bascule contrôlée d'AWS Direct Connect vers le VPN Site-to-Site de secours. Validation du routage BGP et de la chaîne réseau (Transit Gateway, Cisco CSR, Route 53 Resolver).
-      - **Bootstrap Terraform sur AWS** _(Agro-industrie)_ : provisionnement des prérequis via CloudFormation et séparation des rôles IAM de déploiement et d'accès au backend Terraform. Transfert de compétences aux équipes.
-      - **Déploiement d'Amazon SES** _(Ingénierie industrielle)_ : configuration et mise en production du service d'envoi d'e-mails (DKIM, MAIL FROM, SMTP, IAM) et rédaction du dossier d'exploitation.
-      - **Remédiation post-audit AWS Well-Architected** _(Assurance — Protection juridique)_ : priorisation des recommandations selon les enjeux métier du client, les contraintes de son architecture et le rapport coût-bénéfice de chaque mesure. Mise en œuvre des actions retenues.
+      - **Incident critique P1 sur Bitwarden** _(Interne — DSI)_ : gestionnaire de mots de passe totalement indisponible après une défaillance critique. Reconstruction complète en urgence et service rétabli en **moins de 72 h**.
+      - **Refonte de Bitwarden** _(Interne — DSI)_ : nouvelle architecture déployée en parallèle de l'ancienne, avec SSO SAML 2.0 et association automatisée des groupes Active Directory aux collections Bitwarden. **205 utilisateurs migrés** avec **15 minutes d'interruption**, après un test de reprise d'activité. RACI et dossier d'exploitation livrés pour répondre aux exigences **ISO 27001**.
+      - **Bastion PrivX** _(Interne — DSI)_ : conception et mise en production d'une architecture sécurisée avec SSO OIDC, pour **une trentaine d'utilisateurs et une vingtaine de serveurs**. Automatisation des tests de conformité et rédaction des dossiers d'architecture et d'exploitation (DAT/DEX).
+      - **Validation du PRA réseau** _(Pharma — Production)_ : coupure volontaire d'AWS Direct Connect pour tester en conditions réelles la bascule vers le VPN Site-to-Site de secours. Validation complète du routage BGP et de la chaîne réseau (Transit Gateway, routeurs Cisco, Route 53 Resolver).
+      - **Remédiation post-audit AWS Well-Architected** _(Assurance)_ : mise en œuvre et suivi de plusieurs remédiations, priorisées selon les enjeux métier du client, les contraintes de son architecture et le rapport coût-bénéfice de chaque mesure.
+      - **Bootstrap Terraform sur AWS** _(Agro-industrie)_ : provisionnement des prérequis via CloudFormation et séparation des rôles IAM de déploiement et d'accès au backend Terraform. Documentation (DAT/DEX) et transfert de compétences pour rendre les équipes autonomes.
+      - **Déploiement sécurisé d'Amazon SES** _(Ingénierie industrielle)_ : signature DKIM avec des clés propres au client (BYODKIM), domaine MAIL FROM personnalisé pour l'alignement DMARC et chiffrement TLS obligatoire. Authentification SPF et DKIM vérifiée dans les en-têtes des e-mails reçus. Suivi des rejets, plaintes et retards de livraison via EventBridge et CloudWatch Logs.
+
+      **Gouvernance & Sécurité**
+
+      - **Sécurisation des accès IAM / STS** _(Interne — Cloud Resell)_ : standardisation des rôles IAM et durcissement des politiques de confiance _AssumeRole_ (MFA obligatoire, restriction à l'organisation AWS de TeamWork et règles ABAC).
+      - **Gouvernance des accès AWS** _(Interne — DSI)_ : conception d'un modèle de gestion des accès centralisé sur un compte AWS unique via CI/CD, avec revue des habilitations par profil et désactivation automatique des comptes inactifs. Modèle validé par la DSI.
+      - **Migration de CloudTrail vers Splunk Cloud** _(Pharma — Production)_ : accompagnement du prestataire, vérification des permissions IAM sur S3 et SQS, et contrôle de l'intégrité et de l'exhaustivité des journaux de sécurité.
 
       **FinOps**
 
-      - **Optimisation des transferts de données AWS** _(Pharma — CDMO)_ : analyse des flux inter-régions, inter-AZ et vers Internet à l'aide d'AWS Cost Categories et des journaux de flux de Transit Gateway.
-        - **Flux inter-AZ** : correction avec le client d'un routage asymétrique via Gateway Load Balancer. **Baisse des coûts mesurée dans AWS Cost Explorer**.
-        - **Flux inter-régions** : identification de sauvegardes transitant par la chaîne d'inspection et une NAT Gateway. Proposition d'un accès direct à Amazon S3 via un VPC Interface Endpoint.
-      - **Stratégie de sauvegarde** _(Géophysique)_ : comparaison des coûts mensuels de stockage et des coûts de restauration de l'environnement de production pour guider le choix du client.
+      - **Optimisation des transferts de données AWS** _(Pharma — Sous-traitance)_ : à la suite de coûts anormalement élevés, classement des flux (inter-régions, inter-AZ, Internet) avec AWS Cost Categories, puis analyse des Flow Logs avec Amazon Athena pour identifier la cause racine des surcoûts.
+        - **Flux inter-AZ** : mise en évidence d'un routage asymétrique et d'un décalage entre les zones de disponibilité de la production et celles de l'inspection. Activation de l'appliance mode sur la Transit Gateway pour rendre le routage symétrique, et désactivation du cross-zone sur le Gateway Load Balancer pour réduire les transferts inter-AZ facturés. Baisse des coûts constatée dans AWS Cost Explorer.
+        - **Flux inter-régions** : mesure du volume de sauvegardes envoyé vers une autre région AWS à travers la chaîne d'inspection et une NAT Gateway. Proposition de sortir ces flux de confiance de l'inspection grâce à un accès direct à Amazon S3 (VPC Interface Endpoint), avec plan d'action et plan de retour arrière.
+      - **Conservation d'un environnement de production** _(Industrie — Équipements)_ : comparaison des coûts de stockage et de restauration pour guider le choix du client. Conservation de l'essentiel sur une durée définie avant suppression, dans le respect du budget mensuel fixé.
       - **Facturation AWS Marketplace** _(Interne — Cloud Resell)_ : analyse d'une erreur de souscription et présentation du mécanisme de facturation aux équipes techniques et commerciales ainsi qu'à la direction.
 
       **Outillage & Automatisation**
 
-      - **Supervision CloudWatch multi-comptes** _(Pharma — Principes actifs)_ : centralisation des métriques réseau et de sauvegarde Commvault dans plusieurs tableaux de bord sur un compte AWS dédié pour faciliter la détection des anomalies.
-      - **AutoStopRDS v2** _(Pharma — Principes actifs)_ : migration du workflow AWS Step Functions de JSONPath vers JSONata, avec réduction du nombre d'états, amélioration des performances et baisse des coûts d'exécution.
-      - **Structuration des offres Cloud** _(Interne — Cloud Resell)_ : formalisation des prestations et tarifs journaliers des offres Resell et Partner-Led Support. Identification des tâches automatisables.
+      - **Supervision CloudWatch multi-comptes** _(Pharma — Production)_ : centralisation des métriques sur un compte AWS dédié, avec deux tableaux de bord : l'un pour le réseau (routeurs et pare-feu sur EC2, Transit Gateway, Direct Connect), l'autre pour les sauvegardes Commvault (EC2, S3, EBS).
+      - **AutoStopRDS v2** _(Pharma — Production)_ : évolution d'un outil d'arrêt automatique des instances Amazon RDS ciblées par tag. Migration du workflow AWS Step Functions de JSONPath vers JSONata et réduction du nombre d'états.
+      - **Structuration des offres Cloud** _(Interne — Cloud Resell)_ : formalisation des prestations et tarifs journaliers des offres Resell et Partner-Led Support, afin de les clarifier pour la direction. Identification des tâches automatisables.
       - **Workflows ITSM** _(Interne — Cloud Resell)_ : création de deux workflows iTop et de modèles de collecte pour centraliser les demandes d'intégration des clients et préparer leur automatisation.
     </Milestone>
   </Position>
@@ -53,8 +53,31 @@ import { Experience, Position, Milestone } from '../components/experience';
     start="2022-01"
     end="2024-12"
   >
-    <Milestone year="2024">
-      Description de ce que j'ai fait
+    <Milestone year="2024" collapsible>
+      **Architecture & Mise en œuvre**
+
+      - **Préparation de la migration Terraform 0.11 vers 1.5.7** _(Pharma — Grand groupe)_ : intervention sur une plateforme gérant **plus de 300 comptes AWS**, avec **une centaine de modules Terraform** à migrer (un dépôt GitHub par module).
+        - **Migration des modules** : POC validé en sandbox et rédaction du dossier d'exploitation (DEX) pour déléguer la migration de l'ensemble des modules à une équipe offshore. Revue de code et remédiation de modules critiques, indispensables à la livraison d'un compte AWS.
+        - **Déploiement sans Terragrunt** : conception et test d'un POC pour ne plus dépendre de cet outil, à la suite du changement de licence de Terraform.
+        - **Environnement DevOps** : Dev Containers, Git Flow, modules versionnés par tags et releases, contrôles de qualité et de sécurité du code (pre-commit, commitlint, Terrascan, tfsec).
+      - **Déploiements Blue/Green sur Amazon ECS** _(Industrie — Équipements)_ : conception et livraison d'un pipeline CI/CD (CodePipeline, CodeBuild, CodeDeploy, EventBridge). Automatisation de la migration via AWS CLI sur **cinq environnements** d'une dizaine de services chacun. Mises en production mieux maîtrisées, avec la possibilité pour l'équipe de développement d'intégrer des tests unitaires avant chaque déploiement.
+      - **Migration Cisco CSR 1000v vers Catalyst 8000V** _(Pharma — Production)_ : remplacement de routeurs virtuels en fin de support, placés de part et d'autre des pare-feu entre le réseau on-premise et AWS. Déploiement en parallèle de l'existant, en mode actif-passif sur deux zones de disponibilité, avec VPN Site-to-Site IPsec (IKEv2) et routage BGP. Bascule préparée par un POC et des tests en heures non ouvrées avec l'équipe réseau du client, pour une **interruption de service quasi nulle**.
+
+      **Gouvernance & Sécurité**
+
+      - **Audit et refonte de la collecte CloudTrail dans Splunk** _(Pharma — Production)_ : analyse de **trois ans de journaux** avec Amazon Athena. Conception et déploiement d'une nouvelle architecture multi-comptes (S3, SNS, SQS), documentée dans un HLD. Réception des événements validée avec le prestataire.
+      - **Harmonisation des accès FinOps** _(Interne — Cloud Resell)_ : création de rôles et de politiques IAM selon le principe du moindre privilège. Déploiement via AWS CloudFormation StackSets depuis le compte payeur de chaque client.
+
+      **FinOps**
+
+      - **Étude des coûts réseau AWS** _(Pharma — Production)_ : proposition de remplacer quatre routeurs Cisco CSR 1000v par un seul Gateway Load Balancer multi-AZ, avec schémas d'architecture et estimation des coûts. Économies identifiées, mais architecture d'origine conservée par le client pour limiter la charge de son équipe réseau.
+      - **Reserved Instances et Savings Plans** _(Pharma — Production)_ : estimation des économies sur un et trois ans selon les horaires d'utilisation, et répartition du budget par business unit grâce aux tags AWS (environnement, groupe applicatif). Création d'un modèle et animation d'ateliers pour rendre le client autonome dans ses choix. Suivi des engagements souscrits pour comparer les économies estimées et réalisées.
+
+      **Outillage & Automatisation**
+
+      - **AutoStopRDS** _(Pharma — Production)_ : création d'un outil d'arrêt automatique des instances Amazon RDS ciblées par tag, sur plusieurs comptes AWS. Planification via EventBridge, notifications via SNS et appels directs aux API AWS depuis Step Functions, sans Lambda à maintenir.
+      - **Mise en place de l'offre Partner-Led Support** _(Interne — Cloud Resell)_ : formation et documentation, puis mise en œuvre opérationnelle de l'offre.
+      - **AWS Health et iTop** _(Interne — Cloud Resell)_ : rédaction du cahier des charges destiné aux équipes de développement pour l'offre Partner-Led Support. Modélisation des appels API et définition des règles de création et de mise à jour des tickets selon le cycle de vie des événements.
     </Milestone>
     <Milestone year="2023">
       Description de ce que j'ai fait
