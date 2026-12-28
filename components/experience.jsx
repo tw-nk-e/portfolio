@@ -48,6 +48,40 @@ export function Experience({ children }) {
   );
 }
 
+/** Decorative icons (Lucide, ISC licence), inlined to avoid a dependency. */
+function Icon({ children }) {
+  return (
+    <svg
+      className={styles.icon}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
+  );
+}
+
+const BuildingIcon = () => (
+  <Icon>
+    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+    <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+    <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+    <path d="M10 6h4M10 10h4M10 14h4M10 18h4" />
+  </Icon>
+);
+
+const CalendarIcon = () => (
+  <Icon>
+    <path d="M8 2v4M16 2v4M3 10h18" />
+    <rect x="3" y="4" width="18" height="18" rx="2" />
+  </Icon>
+);
+
 /**
  * - `title`   job title, rendered as the <h2>
  * - `company` optional
@@ -61,15 +95,23 @@ export function Position({ title, company, start, end, children }) {
       <div className={styles.card}>
         <header className={styles.header}>
           <h2 className={styles.title}>{title}</h2>
-          {company && <p className={styles.company}>{company}</p>}
+          {company && (
+            <p className={styles.company}>
+              <BuildingIcon />
+              {company}
+            </p>
+          )}
           <p className={styles.period}>
-            <time dateTime={start}>{formatDate(start)}</time>
-            {' – '}
-            {end ? (
-              <time dateTime={end}>{formatDate(end)}</time>
-            ) : (
-              "aujourd'hui"
-            )}
+            <CalendarIcon />
+            <span>
+              <time dateTime={start}>{formatDate(start)}</time>
+              {' – '}
+              {end ? (
+                <time dateTime={end}>{formatDate(end)}</time>
+              ) : (
+                "aujourd'hui"
+              )}
+            </span>
           </p>
         </header>
         {children && (
