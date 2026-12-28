@@ -50,7 +50,7 @@ Everything specific to this site lives in four places; the rest (`app/`,
 | Name, owner, links, language, wording | `site.config.js`                                        |
 | Logo and favicons                     | `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png` |
 | Pages and navigation                  | `content/`                                              |
-| Images (photo, certification badges)  | `public/img/`                                           |
+| Images (photo, badges, skill logos)   | `public/img/`                                           |
 
 Each component is documented in [docs/components.md](docs/components.md).
 
@@ -178,6 +178,11 @@ and covers only the adapted parts:
   adapted from
   [Sparkle Shimmer Button](https://21st.dev/@abushaidislam7/components/sparkle-shimmer-button)
   by abushaidislam7; notice just above the rules it covers.
+
+**Third-party logos** (`public/img/skills/`, and the certification badges in
+`public/img/`) are trademarks of their owners and are covered by neither the
+license nor the copyright above. The sources of the skill logos are listed in
+[docs/components.md](docs/components.md#marquee).
 
 > This project is source-available, not open source: unlike an OSI-approved
 > open source license, the PolyForm Noncommercial License restricts commercial

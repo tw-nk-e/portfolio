@@ -77,6 +77,62 @@ including those not yet typed out.
 The typing pauses when the visitor is away, like every animation of the site:
 see [Animations pause when nobody is there](#animations-pause-when-nobody-is-there).
 
+### `<Marquee>`
+
+An endless scrolling line of labels, each with an optional logo.
+
+Text only:
+
+```mdx
+import { Marquee } from '../components/marquee';
+
+<Marquee items={['Terraform', 'Python', 'Linux', 'BGP']} />
+```
+
+With logos, as paths from `public/`:
+
+```mdx
+<Marquee
+  items={[
+    { label: 'Terraform', image: '/img/skills/terraform.svg' },
+    { label: 'Python', image: '/img/skills/python.svg' },
+    { label: 'Linux', image: '/img/skills/linux.svg' },
+  ]}
+/>
+```
+
+Slower, to the right, and held under the pointer:
+
+```mdx
+<Marquee items={['Terraform', 'Python']} speed={25} reverse pauseOnHover />
+```
+
+| Prop           | Default | Purpose                                                   |
+| -------------- | ------- | --------------------------------------------------------- |
+| `items`        | —       | Strings, or `{ label, image }`. Each label must be unique |
+| `speed`        | `42`    | Pixels per second                                         |
+| `gap`          | `32`    | Pixels between two labels                                 |
+| `reverse`      | `false` | Scroll to the right                                       |
+| `pauseOnHover` | `false` | Hold while the pointer is over the line                   |
+| `fade`         | `true`  | Fade both edges out. `fade={false}` for sharp edges       |
+
+The order is shuffled on every visit. Screen readers and the search index get
+the list once, in the order it was written, and so do visitors who ask their
+system for reduced motion: they see every label, still, over several lines.
+
+The scrolling pauses off screen and when the visitor is away: see
+[Animations pause when nobody is there](#animations-pause-when-nobody-is-there).
+
+Tuning: the size is the `font-size` of `.item`, in
+[`components/marquee.module.css`](../components/marquee.module.css). The logos
+follow it.
+
+Logos live in `public/img/skills/`. The AWS ones come from the official
+[AWS Architecture Icons](https://aws.amazon.com/architecture/icons/), the others
+from [Iconify](https://iconify.design) and
+[Dashboard Icons](https://github.com/homarr-labs/dashboard-icons). They remain
+trademarks of their owners.
+
 ### `<RevealFx>`
 
 The reveal animation the `Hero` is built on: a left-to-right wipe, a light blur
@@ -152,18 +208,29 @@ import photo from '../public/img/photo.jpg';
 The paragraphs that follow wrap around the image.
 ```
 
+Everything that follows wraps, headings included. To choose what sits beside
+the image and start the rest below it, put that content **inside**:
+
+```mdx
+<ImageRight src={photo} alt="Portrait de Maxime DEVOULX">
+  Beside the image, aligned with its top.
+</ImageRight>
+
+## Below the image, however short the text above
+```
+
 | Prop       | Default | Purpose                                              |
 | ---------- | ------- | ---------------------------------------------------- |
 | `src`      | —       | The image, as a static `import` (not a path string)  |
 | `alt`      | —       | Text alternative; `""` for a purely decorative image |
 | `width`    | `240`   | Displayed width in px, capped at 40% of the column   |
 | `priority` | `false` | `true` when seen without scrolling: loaded at once   |
+| `children` | —       | Optional. What sits beside the image, and only that  |
 
 Unlike `<Certifications>`, `src` is **imported**, not written as a path: Next
 reads the file's real size at build time (no layout shift while it loads) and
-adds the GitHub Pages prefix by itself. Place the component **just before** the
-text it should sit beside; a heading that comes right after it wraps around it
-too.
+adds the GitHub Pages prefix by itself. Without children, place the component
+**just before** the text it should sit beside.
 
 Add `priority` to an image seen without scrolling, such as a portrait at the
 top of a page: it is then fetched first and right away. Without it, the image
@@ -174,7 +241,7 @@ moment the page looks complete.
 
 Professional experience as a vertical timeline: one card per position, and in
 each card what was done, year by year. Static HTML; the only script is the
-"Voir plus" button of a `collapsible` milestone.
+bounce of a `collapsible` milestone.
 
 ```mdx
 import { Experience, Position, Milestone } from '../components/experience';
@@ -195,7 +262,7 @@ import { Experience, Position, Milestone } from '../components/experience';
 | `Position`  | `start`       | `YYYY-MM` (or `YYYY`), displayed as `janv. 2025`                                                          |
 | `Position`  | `end`         | Same format. **Leave it out for the current position**: it then reads "aujourd'hui" and gets a filled dot |
 | `Milestone` | `year`        | Year label beside the text                                                                                |
-| `Milestone` | `collapsible` | Optional. Shows only the top of the year, faded out, with a "Voir plus" button that unfolds the rest      |
+| `Milestone` | `collapsible` | Optional. Shows only the year, in a row with a chevron on the right that unfolds its text on a click      |
 
 List positions from the most recent down, and milestones the same way. The
 cards' titles are not in the page's table of contents: Nextra only lists the
@@ -209,22 +276,37 @@ page's Markdown headings.
 </Milestone>
 ```
 
-The whole text stays in the page (search engines, Pagefind, screen readers):
-the button only unclips it, with a height animation, and collapsing scrolls
-back to the top of the year. How much shows while collapsed is set by
-`--read-more-peek`, at the top of
-[`components/read-more.module.css`](../components/read-more.module.css). The
-same `<ReadMore>` wrapper works on its own in any MDX page, imported from
-`../components/read-more`.
+Consecutive `collapsible` years are joined in one block, and the one that opens
+detaches from its neighbours with a bounce, like beUI's
+[Bouncy Accordion](https://beui.dev/components/motion/bouncy-accordion). Several
+years can be open at once.
+
+Each row is a native `<details>`: the whole text stays in the page for search
+engines and Pagefind, and the rows still open without JavaScript. Visitors who
+ask their system for reduced motion get no animation. The springs and the limit
+on the bounce (`MAX_OVERSHOOT`) are at the top of
+[`components/bouncy-accordion.jsx`](../components/bouncy-accordion.jsx).
+
+### `<ReadMore>`
+
+Shows the top of its content, faded out, with a "Voir plus" button that unfolds
+the rest. How much shows while collapsed is set by `--read-more-peek`, at the
+top of [`components/read-more.module.css`](../components/read-more.module.css).
+
+```mdx
+import { ReadMore } from '../components/read-more';
+
+<ReadMore>A long text.</ReadMore>
+```
 
 ## Animations pause when nobody is there
 
 After five minutes without any input on a tab left in front — no mouse move,
 tap, key, wheel or scroll — every animation of the site holds where it stands:
 the star field behind every page, the `<Typewriter>`, and all CSS animations
-(the `<Hero>` badge, the typewriter's cursor). The next input, or coming back
-to the tab, resumes them from there. A tab in the background needs none of
-this: the browser already stops drawing it.
+(the `<Hero>` badge, the `<Marquee>`, the typewriter's cursor). The next input,
+or coming back to the tab, resumes them from there. A tab in the background
+needs none of this: the browser already stops drawing it.
 
 - The signal lives in [`components/idle.js`](../components/idle.js). The delay
   is `IDLE_MS`, at the top of the file.
