@@ -18,6 +18,9 @@ body {
   position: relative;
   z-index: 0;
 }
+main {
+  font-size: 0.875rem; /* 14px */
+}
 
 /*
  * Nobody has touched the page for five minutes (see components/idle.js):
