@@ -12,15 +12,15 @@ import styles from './image-right.module.css';
  *   import photo from '../public/img/photo.jpg'
  *   <ImageRight src={photo} alt="..." />
  *
- * Whatever follows wraps around the image, headings included. To keep only
- * some of it beside the image and start the rest below, put it inside:
- *
- *   <ImageRight src={photo} alt="...">Beside the image.</ImageRight>
- *
  * Next then reads the file's real width and height at build time, so the
  * browser reserves the right box before the image arrives (no layout shift),
  * and it adds the GitHub Pages sub-path to the URL by itself — the `asset()`
  * helper of cert-card.jsx is not needed here.
+ *
+ * Whatever follows wraps around the image, headings included. To keep only
+ * some of it beside the image and start the rest below, put it inside:
+ *
+ *   <ImageRight src={photo} alt="...">Beside the image.</ImageRight>
  *
  * - `alt`      required; `""` for a purely decorative image
  * - `width`    displayed width in px, defaults to 240; the height follows the

@@ -26,7 +26,7 @@ const nextConfig = {
   // `basePath` prefixes the routes and the Next.js bundles, but NOT the files
   // served from `public/`: those URLs have to be prefixed by hand. Exposing the
   // value here inlines it at build time so the components can do it
-  // (see components/site-logo.jsx and components/cert-card.jsx).
+  // (see components/site-logo.jsx, cert-card.jsx and marquee.jsx).
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
   },
