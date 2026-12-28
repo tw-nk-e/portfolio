@@ -1,4 +1,4 @@
-import { ReadMore } from './read-more';
+import { AccordionItem } from './bouncy-accordion';
 import styles from './experience.module.css';
 
 /**
@@ -13,8 +13,8 @@ import styles from './experience.module.css';
  *   </Experience>
  *
  * Server components, rendered to static HTML at build time. The only script
- * is the "Voir plus" button of a `collapsible` milestone (read-more.jsx), and
- * even then the whole text is in the HTML. Real ordered lists and <time>
+ * is the bounce of a `collapsible` milestone (bouncy-accordion.jsx), and even
+ * then the whole text is in the HTML. Real ordered lists and <time>
  * elements, so the chronology is there for screen readers, search engines
  * and the Pagefind index, not just drawn.
  *
@@ -128,17 +128,28 @@ export function Position({ title, company, start, end, children }) {
  * One year of a position. Its content is plain MDX: text, lists, links.
  *
  * - `year`
- * - `collapsible` for a long year: only its top shows, faded out, with a
- *   "Voir plus" button that unfolds the rest
+ * - `collapsible` for a long year: only the year shows, in a row that unfolds
+ *   on a click
  */
 export function Milestone({ year, collapsible = false, children }) {
-  const Body = collapsible ? ReadMore : 'div';
+  const label = (
+    <time className={styles.year} dateTime={String(year)}>
+      {year}
+    </time>
+  );
+
+  if (collapsible) {
+    return (
+      <AccordionItem title={label} className={styles.body}>
+        {children}
+      </AccordionItem>
+    );
+  }
+
   return (
     <li className={styles.milestone}>
-      <time className={styles.year} dateTime={String(year)}>
-        {year}
-      </time>
-      <Body className={styles.body}>{children}</Body>
+      {label}
+      <div className={styles.body}>{children}</div>
     </li>
   );
 }

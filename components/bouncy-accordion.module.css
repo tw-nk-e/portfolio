@@ -1,0 +1,164 @@
+/*
+ * Bouncy accordion, see bouncy-accordion.jsx.
+ *
+ * Colours: the timeline's violets (experience.module.css), so the rows read as
+ * part of the card they sit in.
+ *
+ * "Closed" below means closed or closing: the rows start to join up again on
+ * the click, together with the height, not once it has settled.
+ */
+
+.item {
+  --radius: 14px;
+  --gap: 0.75rem;
+
+  /* beUI's row spring (0.55s, bounce 0.38), sampled from the same formula. */
+  --spring: linear(
+    0,
+    0.083,
+    0.27,
+    0.487,
+    0.69,
+    0.853,
+    0.969,
+    1.04,
+    1.075,
+    1.083,
+    1.076,
+    1.06,
+    1.042,
+    1.025,
+    1.011,
+    1.002,
+    0.996,
+    0.994,
+    0.993,
+    0.994,
+    0.995,
+    0.997,
+    0.998,
+    0.999,
+    1
+  );
+
+  margin-top: var(--gap);
+  list-style: none;
+  transition: margin-top 0.55s var(--spring);
+}
+
+/* `clip`, not `hidden`: a hidden box can still be scrolled by find-in-page. */
+.row {
+  overflow: clip;
+  border-radius: var(--radius);
+  background: rgba(19, 16, 36, 0.7);
+  transition: border-radius 0.55s var(--spring);
+}
+
+/* Two closed rows in a row are joined: no gap, no corners between them. */
+.item:has(> .row:is(:not([open]), [data-closing]))
+  + .item:has(> .row:is(:not([open]), [data-closing])) {
+  margin-top: 0;
+}
+
+.item:has(> .row:is(:not([open]), [data-closing]))
+  + .item
+  > .row:is(:not([open]), [data-closing]) {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.item:has(+ .item > .row:is(:not([open]), [data-closing]))
+  > .row:is(:not([open]), [data-closing]) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Title on the left, chevron at the far right. */
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.375rem; /* 54px */
+  padding-inline: 1.25rem;
+  border-radius: calc(var(--radius) - 2px);
+  list-style: none; /* the browser's own triangle */
+  cursor: pointer;
+  user-select: none;
+}
+
+.trigger::-webkit-details-marker {
+  display: none;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: -2px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: #a1a1aa;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* beUI's chevron spring (0.42s, bounce 0.28). */
+  transition:
+    rotate 0.42s
+      linear(
+        0,
+        0.066,
+        0.216,
+        0.395,
+        0.569,
+        0.718,
+        0.836,
+        0.922,
+        0.98,
+        1.014,
+        1.032,
+        1.038,
+        1.037,
+        1.032,
+        1.025,
+        1.018,
+        1.012,
+        1.007,
+        1.004,
+        1.001,
+        1,
+        0.999,
+        0.999,
+        0.999,
+        1
+      ),
+    stroke 0.15s ease;
+}
+
+.trigger:hover .chevron {
+  stroke: #c4b5fd;
+}
+
+.row[open]:not([data-closing]) .chevron {
+  rotate: 180deg;
+}
+
+.content {
+  padding: 0 1.25rem 1.25rem;
+}
+
+/* The JS skips the height animation too, see bouncy-accordion.jsx. */
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .row,
+  .chevron {
+    transition: none;
+  }
+}

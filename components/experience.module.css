@@ -158,14 +158,14 @@
 .year {
   font-size: 0.8rem;
   font-weight: 600;
-  line-height: 1.75rem;
+  line-height: 1.5rem; /* 24px */
   font-variant-numeric: tabular-nums;
   color: #a78bfa;
 }
 
 .body {
   min-width: 0;
-  line-height: 1.75rem;
+  line-height: 1.5rem; /* 24px */
   color: #cbd5e1;
 }
 
@@ -174,12 +174,12 @@
  * timeline. Two classes deep, to outrank its single-class utilities whatever
  * the stylesheet order.
  */
-.milestone .body > * {
+.milestones .body > * {
   margin-top: 0;
   margin-bottom: 0;
 }
 
-.milestone .body > * + * {
+.milestones .body > * + * {
   margin-top: 0.5rem;
 }
 
