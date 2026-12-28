@@ -1,0 +1,124 @@
+/* Endless scrolling line, see marquee.jsx. */
+.marquee {
+  margin-top: 1.5rem;
+  overflow: hidden;
+  container-type: inline-size; /* for the `cqw` below */
+  transition: opacity 0.5s ease;
+}
+
+/* A mask, not a gradient overlay: no solid colour matches the star field. */
+.marquee[data-fade] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+}
+
+/*
+ * Transparent until the labels are shuffled. The animation is a safety net: it
+ * shows them after three seconds if the script never runs.
+ */
+@media (scripting: enabled) {
+  .marquee:not([data-ready]) {
+    opacity: 0;
+    animation: show 0.5s 3s forwards;
+  }
+}
+
+@keyframes show {
+  to {
+    opacity: 1;
+  }
+}
+
+/* `--duration` comes from the script; 60s is for a visitor without it. */
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll var(--duration, 60s) linear infinite;
+}
+
+.marquee[data-reverse] .track {
+  animation-direction: reverse;
+}
+
+/* Half of the track, that is one full set of labels. */
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee[data-pause-on-hover]:hover .track,
+.marquee[data-offscreen] .track {
+  animation-play-state: paused;
+}
+
+/* At least as wide as the column, or a short list would leave a hole. */
+.set {
+  display: flex;
+  justify-content: space-around;
+  min-width: 100cqw;
+}
+
+/*
+ * `font-size` is the one knob: the logo and its spacing follow it.
+ *
+ * A margin on every label rather than a `gap`: the two sets stay identical.
+ */
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-right: var(--gap);
+  font-size: 0.75rem; /* 12px */
+  font-weight: 500;
+  line-height: 1.75;
+  white-space: nowrap;
+  color: #e2e8f0;
+}
+
+/* The same box for every logo, whatever its proportions. */
+.image {
+  width: 1.4em;
+  height: 1.4em;
+  object-fit: contain;
+}
+
+/* No motion: every label once, wrapped over several lines. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+    transition: none;
+  }
+
+  .marquee[data-fade] {
+    mask-image: none;
+  }
+
+  .track,
+  .set {
+    display: contents;
+  }
+
+  .copy {
+    display: none;
+  }
+}
+
+/* Visible to assistive tech, invisible on screen. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

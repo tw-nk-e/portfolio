@@ -3,12 +3,47 @@ title: Profile
 ---
 
 import { ImageRight } from '../components/image-right'
+import { Marquee } from '../components/marquee'
 import { Callout } from 'nextra/components'
 import avatar from '../public/img/avatar.jpg'
+
+export const skills = [
+  // AWS
+  'IAM', 'IAM Identity Center', 'VPC', 'Transit Gateway', 'Direct Connect',
+  'Gateway Load Balancer', 'Route 53', 'S3', 'RDS', 'ECS', 'EKS', 'Lambda',
+  'Step Functions', 'EventBridge', 'SNS', 'SQS', 'SES', 'CloudWatch',
+  'CloudTrail', 'Athena', 'Cost Explorer', 'Managed Grafana',
+  // IaC & CI/CD
+  'Terraform', 'Terragrunt', 'CloudFormation', 'AWS SAM', 'GitHub Actions',
+  'CodePipeline', 'CodeBuild', 'CodeDeploy', 'Dev Containers', 'Python',
+  // Réseau
+  'Cisco Catalyst 8000V', 'BGP', 'IPsec', 'WireGuard', 'OpenVPN',
+  // Sécurité & identité
+  'PrivX', 'Bitwarden', 'Splunk', 'Active Directory', 'Microsoft Entra ID',
+  'SAML 2.0', 'OIDC',
+  // Systèmes & outils
+  'Linux', 'Windows Server', 'VMware ESXi', 'Veeam', 'Postfix', 'iTop',
+]
 
 # Maxime DEVOULX
 > Lead Cloud Architect
 
-<ImageRight src={avatar} alt="Portrait de Maxime DEVOULX" priority />
+<ImageRight src={avatar} alt="Portrait de Maxime DEVOULX" priority>
+  <Callout type="important">Bientôt disponible</Callout>
+</ImageRight>
 
-<Callout type="important">Bientôt disponible</Callout>
+<Marquee
+  gap={24}
+  items={[
+    { label: 'IAM', image: '/img/skills/iam.svg' },
+    { label: 'Terraform', image: '/img/skills/terraform.svg' },
+    { label: 'Transit Gateway', image: '/img/skills/transit-gateway.svg' },
+    { label: 'Python', image: '/img/skills/python.svg' },
+    { label: 'EKS', image: '/img/skills/eks.svg' },
+    { label: 'GitHub Actions', image: '/img/skills/github-actions.svg' },
+    { label: 'WireGuard', image: '/img/skills/wireguard.svg' },
+    { label: 'Lambda', image: '/img/skills/lambda.svg' },
+    { label: 'Linux', image: '/img/skills/linux.svg' },
+    { label: 'Splunk', image: '/img/skills/splunk.svg' },
+  ]}
+/>
