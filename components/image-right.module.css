@@ -13,6 +13,20 @@
   border-radius: 12px;
 }
 
+/*
+ * With children: the block is as tall as the taller of the image and its text,
+ * so whatever comes next starts below both. The two share the same top edge.
+ */
+.beside {
+  display: flow-root;
+  margin-top: 1.25em;
+}
+
+.beside > .image,
+.beside > .image + * {
+  margin-top: 0;
+}
+
 /* Phone width: centred above the text instead of squeezing it. */
 @media (max-width: 640px) {
   .image {

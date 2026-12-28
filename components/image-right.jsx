@@ -12,6 +12,11 @@ import styles from './image-right.module.css';
  *   import photo from '../public/img/photo.jpg'
  *   <ImageRight src={photo} alt="..." />
  *
+ * Whatever follows wraps around the image, headings included. To keep only
+ * some of it beside the image and start the rest below, put it inside:
+ *
+ *   <ImageRight src={photo} alt="...">Beside the image.</ImageRight>
+ *
  * Next then reads the file's real width and height at build time, so the
  * browser reserves the right box before the image arrives (no layout shift),
  * and it adds the GitHub Pages sub-path to the URL by itself — the `asset()`
@@ -24,9 +29,16 @@ import styles from './image-right.module.css';
  *              away. Otherwise Next loads it lazily, once the page is laid out,
  *              which delays the Largest Contentful Paint when it is the
  *              largest thing on screen.
+ * - `children` optional, what sits beside the image
  */
-export function ImageRight({ src, alt, width = 240, priority = false }) {
-  return (
+export function ImageRight({
+  src,
+  alt,
+  width = 240,
+  priority = false,
+  children,
+}) {
+  const image = (
     <Image
       src={src}
       alt={alt}
@@ -34,5 +46,14 @@ export function ImageRight({ src, alt, width = 240, priority = false }) {
       className={styles.image}
       style={{ '--image-width': `${width}px` }}
     />
+  );
+
+  if (!children) return image;
+
+  return (
+    <div className={styles.beside}>
+      {image}
+      {children}
+    </div>
   );
 }
