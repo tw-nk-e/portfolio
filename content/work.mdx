@@ -8,19 +8,15 @@ import { Experience, Position, Milestone } from '../components/experience';
 # Expérience
 
 <Experience>
-  <Position
-    title="Technical Leader Cloud"
-    company="TEAMWORK"
-    start="2025-01"
-  >
+  <Position title="Technical Leader Cloud" company="TEAMWORK" start="2025-01">
     <Milestone year="2025" collapsible>
-      **Architecture & Mise en œuvre**
+      **Architecture & Mise en oeuvre**
 
       - **Incident critique P1 sur Bitwarden** _(Interne — DSI)_ : gestionnaire de mots de passe totalement indisponible après une défaillance critique. Reconstruction complète en urgence et service rétabli en **moins de 72 h**.
       - **Refonte de Bitwarden** _(Interne — DSI)_ : nouvelle architecture déployée en parallèle de l'ancienne, avec SSO SAML 2.0 et association automatisée des groupes Active Directory aux collections Bitwarden. **205 utilisateurs migrés** avec **15 minutes d'interruption**, après un test de reprise d'activité. RACI et dossier d'exploitation livrés pour répondre aux exigences **ISO 27001**.
       - **Bastion PrivX** _(Interne — DSI)_ : conception et mise en production d'une architecture sécurisée avec SSO OIDC, pour **une trentaine d'utilisateurs et une vingtaine de serveurs**. Automatisation des tests de conformité et rédaction des dossiers d'architecture et d'exploitation (DAT/DEX).
       - **Validation du PRA réseau** _(Pharma — Production)_ : coupure volontaire d'AWS Direct Connect pour tester en conditions réelles la bascule vers le VPN Site-to-Site de secours. Validation complète du routage BGP et de la chaîne réseau (Transit Gateway, routeurs Cisco, Route 53 Resolver).
-      - **Remédiation post-audit AWS Well-Architected** _(Assurance)_ : mise en œuvre et suivi de plusieurs remédiations, priorisées selon les enjeux métier du client, les contraintes de son architecture et le rapport coût-bénéfice de chaque mesure.
+      - **Remédiation post-audit AWS Well-Architected** _(Assurance)_ : mise en oeuvre et suivi de plusieurs remédiations, priorisées selon les enjeux métier du client, les contraintes de son architecture et le rapport coût-bénéfice de chaque mesure.
       - **Bootstrap Terraform sur AWS** _(Agro-industrie)_ : provisionnement des prérequis via CloudFormation et séparation des rôles IAM de déploiement et d'accès au backend Terraform. Documentation (DAT/DEX) et transfert de compétences pour rendre les équipes autonomes.
       - **Déploiement sécurisé d'Amazon SES** _(Ingénierie industrielle)_ : signature DKIM avec des clés propres au client (BYODKIM), domaine MAIL FROM personnalisé pour l'alignement DMARC et chiffrement TLS obligatoire. Authentification SPF et DKIM vérifiée dans les en-têtes des e-mails reçus. Suivi des rejets, plaintes et retards de livraison via EventBridge et CloudWatch Logs.
 
@@ -38,7 +34,7 @@ import { Experience, Position, Milestone } from '../components/experience';
 
       **Outillage & Automatisation**
 
-      - **Supervision CloudWatch multi-comptes** _(Pharma — Production)_ : centralisation des métriques sur un compte AWS dédié, avec deux tableaux de bord : l'un pour le réseau (routeurs et pare-feu sur EC2, Transit Gateway, Direct Connect), l'autre pour les sauvegardes Commvault (EC2, S3, EBS).
+      - **Supervision CloudWatch multi-comptes** _(Pharma — Production)_ : centralisation des métriques sur un compte AWS dédié, avec deux tableaux de bord : l'un pour le réseau (routeurs et firewall sur EC2, Transit Gateway, Direct Connect), l'autre pour les sauvegardes Commvault (EC2, S3, EBS).
       - **Structuration des offres Cloud** _(Interne — Cloud Resell)_ : formalisation des prestations et tarifs journaliers des offres Resell et Partner-Led Support, afin de les clarifier pour la direction. Identification des tâches automatisables et création de deux workflows iTop pour centraliser les demandes d'intégration des clients.
     </Milestone>
   </Position>
@@ -50,14 +46,14 @@ import { Experience, Position, Milestone } from '../components/experience';
     end="2024-12"
   >
     <Milestone year="2024" collapsible>
-      **Architecture & Mise en œuvre**
+      **Architecture & Mise en oeuvre**
 
       - **Préparation de la migration Terraform 0.11 vers 1.5.7** _(Pharma — Grand groupe)_ : intervention sur une plateforme gérant **plus de 300 comptes AWS**, avec **une centaine de modules Terraform** à migrer (un dépôt GitHub par module).
         - **Migration des modules** : POC validé en sandbox et rédaction du dossier d'exploitation (DEX) pour déléguer la migration de l'ensemble des modules à une équipe offshore. Revue de code et remédiation de modules critiques, indispensables à la livraison d'un compte AWS.
         - **Déploiement sans Terragrunt** : conception et test d'un POC pour ne plus dépendre de cet outil, à la suite du changement de licence de Terraform.
         - **Environnement DevOps** : Dev Containers, Git Flow, modules versionnés par tags et releases, contrôles de qualité et de sécurité du code (pre-commit, commitlint, Terrascan, tfsec).
       - **Déploiements Blue/Green sur Amazon ECS** _(Industrie — Équipements)_ : conception et livraison d'un pipeline CI/CD (CodePipeline, CodeBuild, CodeDeploy, EventBridge). Automatisation de la migration via AWS CLI sur **cinq environnements** d'une dizaine de services chacun. Mises en production mieux maîtrisées, avec la possibilité pour l'équipe de développement d'intégrer des tests unitaires avant chaque déploiement.
-      - **Migration Cisco CSR 1000v vers Catalyst 8000V** _(Pharma — Production)_ : remplacement de routeurs virtuels en fin de support, placés de part et d'autre des pare-feu entre le réseau on-premise et AWS. Déploiement en parallèle de l'existant, en mode actif-passif sur deux zones de disponibilité, avec VPN Site-to-Site IPsec (IKEv2) et routage BGP. Bascule préparée par un POC et des tests en heures non ouvrées avec l'équipe réseau du client, pour une **interruption de service quasi nulle**.
+      - **Migration Cisco CSR 1000v vers Catalyst 8000V** _(Pharma — Production)_ : remplacement de routeurs virtuels en fin de support, placés de part et d'autre des firewalls entre le réseau on-premise et AWS. Déploiement en parallèle de l'existant, en mode actif-passif sur deux zones de disponibilité, avec VPN Site-to-Site IPsec (IKEv2) et routage BGP. Bascule préparée par un POC et des tests en heures non ouvrées avec l'équipe réseau du client, pour une **interruption de service quasi nulle**.
 
       **Gouvernance & Sécurité**
 
@@ -72,10 +68,11 @@ import { Experience, Position, Milestone } from '../components/experience';
       **Outillage & Automatisation**
 
       - **AutoStopRDS** _(Pharma — Production)_ : création d'un outil d'arrêt automatique des instances Amazon RDS ciblées par tag, sur plusieurs comptes AWS. Planification via EventBridge, notifications via SNS et appels directs aux API AWS depuis Step Functions, sans Lambda à maintenir.
-      - **Offre Partner-Led Support** _(Interne — Cloud Resell)_ : formation et documentation, puis mise en œuvre opérationnelle de l'offre. Rédaction du cahier des charges pour relier AWS Health à iTop, avec modélisation des appels API et règles de création et de mise à jour des tickets.
+      - **Offre Partner-Led Support** _(Interne — Cloud Resell)_ : formation et documentation, puis mise en oeuvre opérationnelle de l'offre. Rédaction du cahier des charges pour relier AWS Health à iTop, avec modélisation des appels API et règles de création et de mise à jour des tickets.
     </Milestone>
+
     <Milestone year="2023" collapsible>
-      **Architecture & Mise en œuvre**
+      **Architecture & Mise en oeuvre**
 
       - **Bastion PrivX 2.0** _(Interne — DSI)_ : infrastructure AWS (EC2, RDS, EFS) entièrement déployée avec Terraform, jusqu'à l'installation et la configuration automatiques du serveur au démarrage (user data). Création d'un Dev Container pour le projet.
       - **Modernisation d'un VPN** _(Sport & Loisirs)_ : diagnostic de la solution OpenVPN existante et redéploiement avec AWS CloudFormation pour la stabiliser, puis migration vers WireGuard sur notre recommandation. Création des utilisateurs automatisée par script.
@@ -92,11 +89,62 @@ import { Experience, Position, Milestone } from '../components/experience';
       - **Amazon Managed Grafana** _(Industrie — Équipements)_ : étude, budgétisation et déploiement de la solution de supervision.
       - **AWS Health** _(Interne — Cloud Resell)_ : centralisation des événements AWS Health de l'ensemble des clients Resell, pour anticiper les maintenances planifiées par AWS.
     </Milestone>
+
     <Milestone year="2022" collapsible>
       - **Référent technique AWS** _(Pharma — Production)_ : exploitation et évolution d'une organisation AWS d'**une vingtaine de comptes**, dont toutes les ressources sont livrées sous forme de modules Terraform : réseau (VPC, Transit Gateway, Direct Connect, Route 53, Elastic Load Balancing), calcul et postes virtuels (EC2, WorkSpaces), stockage et bases de données (S3, EFS, FSx, RDS), intégration et annuaire (SQS, API Gateway, AWS Directory Service).
       - **Tableau de bord Amazon WorkSpaces** _(Pharma — Production)_ : développement d'une fonction AWS Lambda en Python, exposée via API Gateway, pour suivre l'état et l'utilisation d'un parc de **plus de 200 WorkSpaces**.
       - **Plateforme WordPress sur AWS** _(Industrie — Chimie)_ : infrastructure livrée sous forme de modèles AWS CloudFormation réutilisables, déployés et supprimés par script avec AWS SAM.
       - **Relais SMTP pour l'on-premise** _(Industrie — Chimie)_ : mise en place d'un serveur Postfix intégré à Active Directory (Kerberos, Winbind), avec chiffrement SMTPS et authentification SASL. Utilisation de comptes de service AD, notamment pour le scan-to-email des imprimantes.
+    </Milestone>
+  </Position>
+
+  <Position
+    title="Autoformation AWS & DevOps"
+    company="PROJET PERSONNEL"
+    start="2021-05"
+    end="2021-12"
+  >
+    <Milestone>
+      - **Formation AWS et DevOps** en autonomie (Udemy, Éditions Diamond), en parallèle de la rénovation d'une maison.
+    </Milestone>
+  </Position>
+
+  <Position
+    title="Admin. Systèmes & Réseaux"
+    company="ANEXITI"
+    start="2020-06"
+    end="2021-04"
+  >
+    <Milestone>
+      - **Continuité de service** : exploitation, au sein d'une équipe, des plateformes Linux de plusieurs clients, hébergées sur AWS et sur des serveurs privés OVHcloud.
+      - **Amélioration continue** : gestion des incidents et proposition de solutions durables aux incidents récurrents.
+      - **Messagerie** : gestion des e-mails et du filtrage antispam des clients (Barracuda).
+    </Milestone>
+  </Position>
+
+  <Position
+    title="Resp. IT et Infrastructure"
+    company="OPPIDO"
+    start="2019-03"
+    end="2020-05"
+  >
+    <Milestone>
+      - **Première architecture hybride AWS** : conception et mise en place d'une infrastructure as code avec AWS CloudFormation (VPC, VPC Peering, EC2, Amazon Aurora, CloudFront, SQS), reliée au réseau de l'entreprise par un VPN Site-to-Site.
+      - **CI/CD** : automatisation de la livraison des nouvelles versions logicielles avec Bitbucket Pipelines, et scripts Bash pour les postes de travail.
+      - **Sécurité des accès** : mise en place de HashiCorp Vault pour la gestion des secrets et d'un bastion Linux pour l'accès des développeurs aux environnements AWS.
+      - **Réseau et parc informatique** : conception et administration du réseau local (switchs Cisco Catalyst 2960-X, firewall Fortinet FortiGate), gestion de la sécurité informatique et des postes de travail.
+    </Milestone>
+  </Position>
+
+  <Position
+    title="Chef de Projet"
+    company="Tmm Intégration Services"
+    start="2017-12"
+    end="2019-02"
+  >
+    <Milestone>
+      - **Création d'une activité d'audit réseau** : **une dizaine d'audits** réalisés sur site : contrôle du câblage (RJ45, fibre optique), tests de débit entre baies (iPerf) et recommandations de configuration des switchs (Cisco Catalyst 2960). Uniformisation des rapports et formation des futurs techniciens.
+      - **Responsable SAV-logistique par intérim** : management d'une équipe de **trois personnes**, organisation du traitement des tickets et montée en compétence des techniciens en systèmes et réseaux.
     </Milestone>
   </Position>
 </Experience>
