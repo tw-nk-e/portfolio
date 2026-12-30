@@ -12,30 +12,30 @@ import { Experience, Position, Milestone } from '../components/experience';
     <Milestone year="2025" collapsible>
       **Architecture & Mise en oeuvre**
 
-      - **Incident critique P1 sur Bitwarden** _(Interne — DSI)_ : gestionnaire de mots de passe totalement indisponible après une défaillance critique. Reconstruction complète en urgence et service rétabli en **moins de 72 h**.
-      - **Refonte de Bitwarden** _(Interne — DSI)_ : nouvelle architecture déployée en parallèle de l'ancienne, avec SSO SAML 2.0 et association automatisée des groupes Active Directory aux collections Bitwarden. **205 utilisateurs migrés** avec **15 minutes d'interruption**, après un test de reprise d'activité. RACI et dossier d'exploitation livrés pour répondre aux exigences **ISO 27001**.
-      - **Bastion PrivX** _(Interne — DSI)_ : conception et mise en production d'une architecture sécurisée avec SSO OIDC, pour **une trentaine d'utilisateurs et une vingtaine de serveurs**. Automatisation des tests de conformité et rédaction des dossiers d'architecture et d'exploitation (DAT/DEX).
-      - **Validation du PRA réseau** _(Pharma — Production)_ : coupure volontaire d'AWS Direct Connect pour tester en conditions réelles la bascule vers le VPN Site-to-Site de secours. Validation complète du routage BGP et de la chaîne réseau (Transit Gateway, routeurs Cisco, Route 53 Resolver).
-      - **Remédiation post-audit AWS Well-Architected** _(Assurance)_ : mise en oeuvre et suivi de plusieurs remédiations, priorisées selon les enjeux métier du client, les contraintes de son architecture et le rapport coût-bénéfice de chaque mesure.
-      - **Bootstrap Terraform sur AWS** _(Agro-industrie)_ : provisionnement des prérequis via CloudFormation et séparation des rôles IAM de déploiement et d'accès au backend Terraform. Documentation (DAT/DEX) et transfert de compétences pour rendre les équipes autonomes.
-      - **Déploiement sécurisé d'Amazon SES** _(Ingénierie industrielle)_ : signature DKIM avec des clés propres au client (BYODKIM), domaine MAIL FROM personnalisé pour l'alignement DMARC et chiffrement TLS obligatoire. Authentification SPF et DKIM vérifiée dans les en-têtes des e-mails reçus. Suivi des rejets, plaintes et retards de livraison via EventBridge et CloudWatch Logs.
+      - **Incident critique P1 sur Bitwarden** _(Interne — DSI)_ : reconstruction en urgence de la plateforme et rétablissement du service en **moins de 72 h**.
+      - **Refonte de Bitwarden** _(Interne — DSI)_ : **205 utilisateurs migrés** avec **15 minutes d'interruption**, après un test de reprise d'activité. Déploiement en parallèle de la nouvelle plateforme avec SSO SAML 2.0 et association automatisée des groupes Active Directory aux collections Bitwarden. Livraison de la matrice RACI et du dossier d'exploitation pour répondre aux exigences d'ISO 27001.
+      - **Bastion PrivX** _(Interne — DSI)_ : conception et mise en production d'un bastion avec SSO OpenID Connect. Automatisation des tests de conformité et rédaction des dossiers d'architecture et d'exploitation (DAT/DEX).
+      - **Validation du PRA réseau** _(Pharma — Production)_ : Coupure contrôlée d'AWS Direct Connect et validation de la bascule vers le VPN Site-to-Site de secours. Vérification du routage BGP, de Transit Gateway, des routeurs Cisco et de la résolution DNS via Route 53 Resolver.
+      - **Bootstrap Terraform sur AWS** _(Agro-industrie)_ : déploiement des prérequis avec CloudFormation et séparation des rôles IAM de déploiement et d'accès au backend Terraform. Documentation et transfert de compétences aux équipes du client.
+      - **Déploiement sécurisé d'Amazon SES** _(Ingénierie industrielle)_ : signature DKIM avec les clés du client (BYODKIM), domaine MAIL FROM personnalisé pour l'alignement DMARC et chiffrement TLS obligatoire. Vérification de SPF et DKIM, puis suivi des rejets, plaintes et retards via EventBridge et CloudWatch Logs.
+      - **Accompagnement après audit AWS Well-Architected** _(Assurance)_ : analyse des recommandations selon les priorités métier, les contraintes techniques et le rapport coût-bénéfice. Préparation de scénarios pour éclairer les décisions du client sur les accès IAM, la gestion des AMI et les coûts d'AWS Directory Service.
 
       **Gouvernance & Sécurité**
 
-      - **Sécurisation des accès IAM / STS** _(Interne — Cloud Resell)_ : standardisation des rôles IAM et durcissement des politiques de confiance _AssumeRole_ (MFA obligatoire, restriction à l'organisation AWS de TeamWork et règles ABAC).
-      - **Gouvernance des accès AWS** _(Interne — DSI)_ : conception d'un modèle de gestion des accès centralisé sur un compte AWS unique via CI/CD, avec revue des habilitations par profil et désactivation automatique des comptes inactifs. Modèle validé par la DSI.
+      - **Gouvernance des accès AWS** _(Interne — DSI)_ : conception d'un modèle centralisé sur un compte AWS via CI/CD, avec revue des habilitations par profil et désactivation automatique des comptes inactifs. **Modèle validé par la DSI.**
+      - **Sécurisation des accès IAM et STS** _(Interne — Cloud Resell)_ : standardisation des rôles IAM et renforcement des politiques de confiance pour AssumeRole. MFA obligatoire, restriction à l'organisation AWS de TeamWork et contrôle d'accès par attributs (ABAC).
 
       **FinOps**
 
-      - **Optimisation des transferts de données AWS** _(Pharma — Sous-traitance)_ : à la suite de coûts anormalement élevés, classement des flux (inter-régions, inter-AZ, Internet) avec AWS Cost Categories, puis analyse des Flow Logs avec Amazon Athena pour identifier la cause racine des surcoûts.
-        - **Flux inter-AZ** : mise en évidence d'un routage asymétrique et d'un décalage entre les zones de disponibilité de la production et celles de l'inspection. Activation de l'appliance mode sur la Transit Gateway pour rendre le routage symétrique, et désactivation du cross-zone sur le Gateway Load Balancer pour réduire les transferts inter-AZ facturés. Baisse des coûts constatée dans AWS Cost Explorer.
-        - **Flux inter-régions** : mesure du volume de sauvegardes envoyé vers une autre région AWS à travers la chaîne d'inspection et une NAT Gateway. Proposition de sortir ces flux de confiance de l'inspection grâce à un accès direct à Amazon S3 (VPC Interface Endpoint), avec plan d'action et plan de retour arrière.
-      - **Conservation d'un environnement de production** _(Industrie — Équipements)_ : comparaison des coûts de stockage et de restauration pour guider le choix du client. Conservation de l'essentiel sur une durée définie avant suppression, dans le respect du budget mensuel fixé.
+      - **Optimisation des transferts de données AWS** _(Pharma — Sous-traitance)_ : classement des coûts par type de flux (inter-régions, inter-AZ, Internet) avec AWS Cost Categories et analyse des Flow Logs avec Amazon Athena pour identifier la cause racine des surcoûts.
+        - **Entre zones de disponibilité** — Correction du routage asymétrique avec l'appliance mode de Transit Gateway. Désactivation du cross-zone sur Gateway Load Balancer. **Baisse des coûts vérifiée dans AWS Cost Explorer.**
+        - **Entre régions** — Mesure des volumes de sauvegarde transitant par la chaîne d'inspection et une NAT Gateway. Proposition d'un accès direct à Amazon S3 via un VPC Interface Endpoint, avec plan de retour arrière.
+      - **Conservation d'un environnement de production** _(Industrie — Équipements)_ : comparaison des coûts de stockage et de restauration pour aider le client à choisir les données à conserver et la durée de conservation compatible avec son budget mensuel.
 
       **Outillage & Automatisation**
 
-      - **Supervision CloudWatch multi-comptes** _(Pharma — Production)_ : centralisation des métriques sur un compte AWS dédié, avec deux tableaux de bord : l'un pour le réseau (routeurs et firewall sur EC2, Transit Gateway, Direct Connect), l'autre pour les sauvegardes Commvault (EC2, S3, EBS).
-      - **Structuration des offres Cloud** _(Interne — Cloud Resell)_ : formalisation des prestations et tarifs journaliers des offres Resell et Partner-Led Support, afin de les clarifier pour la direction. Identification des tâches automatisables et création de deux workflows iTop pour centraliser les demandes d'intégration des clients.
+      - **Supervision CloudWatch multi-comptes** _(Pharma — Production)_ : centralisation des métriques sur un compte AWS dédié. Création de deux tableaux de bord pour détecter les anomalies du réseau (Transit Gateway, Direct Connect, EC2) et des sauvegardes Commvault (EC2, S3, EBS).
+      - **Structuration des offres Cloud** _(Interne — Cloud Resell)_ : conception d'une matrice donnant à la direction une vue d'ensemble des prestations et des TJM associés aux offres Resell et Partner-Led Support. Identification des tâches automatisables et modélisation de deux workflows iTop en vue de centraliser les demandes d'intégration..
     </Milestone>
   </Position>
 
@@ -48,53 +48,50 @@ import { Experience, Position, Milestone } from '../components/experience';
     <Milestone year="2024" collapsible>
       **Architecture & Mise en oeuvre**
 
-      - **Préparation de la migration Terraform 0.11 vers 1.5.7** _(Pharma — Grand groupe)_ : intervention sur une plateforme gérant **plus de 300 comptes AWS**, avec **une centaine de modules Terraform** à migrer (un dépôt GitHub par module).
-        - **Migration des modules** : POC validé en sandbox et rédaction du dossier d'exploitation (DEX) pour déléguer la migration de l'ensemble des modules à une équipe offshore. Revue de code et remédiation de modules critiques, indispensables à la livraison d'un compte AWS.
-        - **Déploiement sans Terragrunt** : conception et test d'un POC pour ne plus dépendre de cet outil, à la suite du changement de licence de Terraform.
-        - **Environnement DevOps** : Dev Containers, Git Flow, modules versionnés par tags et releases, contrôles de qualité et de sécurité du code (pre-commit, commitlint, Terrascan, tfsec).
-      - **Déploiements Blue/Green sur Amazon ECS** _(Industrie — Équipements)_ : conception et livraison d'un pipeline CI/CD (CodePipeline, CodeBuild, CodeDeploy, EventBridge). Automatisation de la migration via AWS CLI sur **cinq environnements** d'une dizaine de services chacun. Mises en production mieux maîtrisées, avec la possibilité pour l'équipe de développement d'intégrer des tests unitaires avant chaque déploiement.
-      - **Migration Cisco CSR 1000v vers Catalyst 8000V** _(Pharma — Production)_ : remplacement de routeurs virtuels en fin de support, placés de part et d'autre des firewalls entre le réseau on-premise et AWS. Déploiement en parallèle de l'existant, en mode actif-passif sur deux zones de disponibilité, avec VPN Site-to-Site IPsec (IKEv2) et routage BGP. Bascule préparée par un POC et des tests en heures non ouvrées avec l'équipe réseau du client, pour une **interruption de service quasi nulle**.
+      - **Préparation de la migration Terraform de 0.11 à 1.5.7** _(Pharma — Grand groupe)_ : plateforme de **plus de 300 comptes AWS** gérée avec Terragrunt. Une centaine de modules versionnés par tags Git, chacun dans un dépôt GitHub.
+        - **Validation technique** : tests de montée de version en sandbox, revue des plans d'exécution et correction de modules critiques pour la création des comptes AWS. Synthèse des étapes nécessaires à la migration.
+        - **Exécution sans Terragrunt** : développement et test d'un wrapper Bash pour exécuter les modules directement avec Terraform : choix de la version, configuration du backend et cycle de test complet en sandbox.
+      - **Déploiements Blue/Green sur Amazon ECS** _(Industrie — Équipements)_ : conception et livraison d'un pipeline CI/CD avec CodePipeline, CodeBuild, CodeDeploy et EventBridge. Migration automatisée via AWS CLI d'une dizaine de services dans chacun des **cinq environnements**.
+      - **Migration de Cisco CSR 1000v vers Catalyst 8000V** _(Pharma — Production)_ : remplacement de routeurs en fin de support. Déploiement en parallèle de l'existant sur deux zones de disponibilité, en mode actif-passif. Configuration des tunnels IPsec (IKEv2) et du routage BGP. Tests hors heures ouvrées avec l'équipe réseau, puis bascule progressive avec une interruption de service quasi nulle.
 
       **Gouvernance & Sécurité**
 
-      - **Audit et refonte de la collecte CloudTrail dans Splunk** _(Pharma — Production)_ : analyse de **trois ans de journaux** avec Amazon Athena. Conception et déploiement d'une nouvelle architecture multi-comptes (S3, SNS, SQS), documentée dans un HLD. Réception des événements validée avec le prestataire.
-      - **Harmonisation des accès FinOps** _(Interne — Cloud Resell)_ : création de rôles et de politiques IAM selon le principe du moindre privilège. Déploiement via AWS CloudFormation StackSets depuis le compte payeur de chaque client.
+      - **Audit et refonte de la collecte CloudTrail dans Splunk** _(Pharma — Production)_ : analyse de **trois ans de journaux** avec Amazon Athena. Conception, documentation et déploiement d'une architecture multi-comptes (S3, SNS, SQS). Réception des événements validée avec le prestataire.
+      - **Harmonisation des accès FinOps** _(Interne — Cloud Resell)_ : création de rôles et de politiques IAM selon le principe du moindre privilège. Déploiement via CloudFormation StackSets depuis le compte payeur de chaque client.
 
       **FinOps**
 
-      - **Étude des coûts réseau AWS** _(Pharma — Production)_ : proposition de remplacer quatre routeurs Cisco CSR 1000v par un seul Gateway Load Balancer multi-AZ, avec schémas d'architecture et estimation des coûts. Économies identifiées, mais architecture d'origine conservée par le client pour limiter la charge de son équipe réseau.
-      - **Reserved Instances et Savings Plans** _(Pharma — Production)_ : estimation des économies sur un et trois ans selon les horaires d'utilisation, et répartition du budget par business unit grâce aux tags AWS (environnement, groupe applicatif). Création d'un modèle et animation d'ateliers pour rendre le client autonome dans ses choix. Suivi des engagements souscrits pour comparer les économies estimées et réalisées.
+      - **Étude des coûts réseau AWS** _(Pharma — Production)_ : chiffrage d'une architecture remplaçant quatre routeurs Cisco CSR par un Gateway Load Balancer réparti sur plusieurs zones. Malgré les économies estimées, le client a retenu la mise à niveau des routeurs pour limiter les travaux de migration.
+      - **Reserved Instances et Savings Plans** _(Pharma — Production)_ : estimation des économies sur un et trois ans selon les horaires d'utilisation. Répartition du budget par business unit grâce aux tags AWS. Animation d'ateliers pour guider le choix du client, puis comparaison des économies prévues et réalisées.
 
       **Outillage & Automatisation**
 
-      - **AutoStopRDS** _(Pharma — Production)_ : création d'un outil d'arrêt automatique des instances Amazon RDS ciblées par tag, sur plusieurs comptes AWS. Planification via EventBridge, notifications via SNS et appels directs aux API AWS depuis Step Functions, sans Lambda à maintenir.
-      - **Offre Partner-Led Support** _(Interne — Cloud Resell)_ : formation et documentation, puis mise en oeuvre opérationnelle de l'offre. Rédaction du cahier des charges pour relier AWS Health à iTop, avec modélisation des appels API et règles de création et de mise à jour des tickets.
+      - **AutoStopRDS** _(Pharma — Production)_ : automatisation de l'arrêt des instances Amazon RDS ciblées par tag sur plusieurs comptes AWS. Planification avec EventBridge, appels directs aux API AWS depuis Step Functions (sans Lambda) et notifications via SNS.
+      - **Partner-Led Support** _(Interne — Cloud Resell)_ : mise en oeuvre de l'offre, formation et documentation. Rédaction du cahier des charges pour intégrer AWS Health à iTop, avec schéma des appels API et règles de création et de mise à jour des tickets.
     </Milestone>
 
     <Milestone year="2023" collapsible>
       **Architecture & Mise en oeuvre**
 
-      - **Bastion PrivX 2.0** _(Interne — DSI)_ : infrastructure AWS (EC2, RDS, EFS) entièrement déployée avec Terraform, jusqu'à l'installation et la configuration automatiques du serveur au démarrage (user data). Création d'un Dev Container pour le projet.
-      - **Modernisation d'un VPN** _(Sport & Loisirs)_ : diagnostic de la solution OpenVPN existante et redéploiement avec AWS CloudFormation pour la stabiliser, puis migration vers WireGuard sur notre recommandation. Création des utilisateurs automatisée par script.
+      - **Bastion PrivX 2.0** _(Interne — DSI)_ : déploiement de l'infrastructure AWS (EC2, RDS, EFS) avec Terraform. Installation et configuration automatiques du serveur au démarrage. Création d'un Dev Container pour le projet.
+      - **Modernisation d'un VPN** _(Sport & Loisirs)_ : diagnostic et redéploiement d'OpenVPN avec CloudFormation pour stabiliser le service. Recommandation et mise en oeuvre de la migration vers WireGuard, avec création automatisée des utilisateurs.
 
       **Gouvernance & Sécurité**
 
-      - **Authentification unique (SSO) avec Microsoft Entra ID** :
-        - _(Pharma — Production)_ : fédération SAML 2.0 avec AWS IAM, renouvellement du certificat sur **une vingtaine de comptes AWS** et documentation de la solution (HLD, DEX).
-        - _(Agro-industrie)_ : mise en place d'AWS IAM Identity Center.
-      - **IAM Permissions Boundaries** _(Énergie & Environnement)_ : encadrement des droits IAM pouvant être délégués.
+      - **Authentification unique avec Microsoft Entra ID** _(Pharma — Production)_ : fédération SAML 2.0 avec AWS IAM et renouvellement du certificat sur **une vingtaine de comptes AWS**. Rédaction des dossiers d'architecture et d'exploitation.
+      - **AWS IAM Identity Center** _(Agro-industrie)_ : mise en place de l'authentification unique avec Microsoft Entra ID.
 
       **Outillage & Automatisation**
 
       - **Amazon Managed Grafana** _(Industrie — Équipements)_ : étude, budgétisation et déploiement de la solution de supervision.
-      - **AWS Health** _(Interne — Cloud Resell)_ : centralisation des événements AWS Health de l'ensemble des clients Resell, pour anticiper les maintenances planifiées par AWS.
+      - **AWS Health** _(Interne — Cloud Resell)_ : centralisation des événements AWS Health de l'ensemble des clients Resell pour anticiper les maintenances planifiées.
     </Milestone>
 
     <Milestone year="2022" collapsible>
-      - **Référent technique AWS** _(Pharma — Production)_ : exploitation et évolution d'une organisation AWS d'**une vingtaine de comptes**, dont toutes les ressources sont livrées sous forme de modules Terraform : réseau (VPC, Transit Gateway, Direct Connect, Route 53, Elastic Load Balancing), calcul et postes virtuels (EC2, WorkSpaces), stockage et bases de données (S3, EFS, FSx, RDS), intégration et annuaire (SQS, API Gateway, AWS Directory Service).
-      - **Tableau de bord Amazon WorkSpaces** _(Pharma — Production)_ : développement d'une fonction AWS Lambda en Python, exposée via API Gateway, pour suivre l'état et l'utilisation d'un parc de **plus de 200 WorkSpaces**.
-      - **Plateforme WordPress sur AWS** _(Industrie — Chimie)_ : infrastructure livrée sous forme de modèles AWS CloudFormation réutilisables, déployés et supprimés par script avec AWS SAM.
-      - **Relais SMTP pour l'on-premise** _(Industrie — Chimie)_ : mise en place d'un serveur Postfix intégré à Active Directory (Kerberos, Winbind), avec chiffrement SMTPS et authentification SASL. Utilisation de comptes de service AD, notamment pour le scan-to-email des imprimantes.
+      - **Référent technique AWS** _(Pharma — Production)_ : exploitation et évolution d'une organisation d'**une vingtaine de comptes AWS**. Gestion du réseau hybride, des environnements de calcul, du stockage, des bases de données et de l'annuaire au moyen de modules Terraform.
+      - **Supervision Amazon WorkSpaces** _(Pharma — Production)_ : développement d'une fonction Lambda en Python exposée via API Gateway pour suivre l'état et l'utilisation de **plus de 200 postes virtuels**.
+      - **Plateforme WordPress sur AWS** _(Industrie — Chimie)_ : création de modèles CloudFormation réutilisables et automatisation du déploiement et de la suppression des environnements avec AWS SAM.
+      - **Relais SMTP** _(Industrie — Chimie)_ : intégration de Postfix à Active Directory (Kerberos, Winbind), avec chiffrement SMTPS et authentification SASL. Utilisation de comptes de service pour l'envoi de documents numérisés.
     </Milestone>
   </Position>
 
@@ -110,41 +107,88 @@ import { Experience, Position, Milestone } from '../components/experience';
   </Position>
 
   <Position
-    title="Admin. Systèmes & Réseaux"
-    company="ANEXITI"
+    title="Administrateur Systèmes & Réseaux"
+    company="ANEXITI (Tmm Groupe)"
     start="2020-06"
     end="2021-04"
   >
     <Milestone>
-      - **Continuité de service** : exploitation, au sein d'une équipe, des plateformes Linux de plusieurs clients, hébergées sur AWS et sur des serveurs privés OVHcloud.
-      - **Amélioration continue** : gestion des incidents et proposition de solutions durables aux incidents récurrents.
-      - **Messagerie** : gestion des e-mails et du filtrage antispam des clients (Barracuda).
+      - **Continuité de service** : exploitation en équipe de plateformes Linux hébergées sur AWS et sur des serveurs privés OVHcloud pour plusieurs clients.
+      - **Amélioration continue** : traitement des incidents et proposition de corrections durables aux problèmes récurrents.
+      - **Messagerie** : administration de la messagerie et du filtrage antispam avec Barracuda.
     </Milestone>
   </Position>
 
   <Position
-    title="Resp. IT et Infrastructure"
-    company="OPPIDO"
+    title="Responsable IT & Infrastructure"
+    company="OPPIDO (Tmm Groupe)"
     start="2019-03"
     end="2020-05"
   >
     <Milestone>
-      - **Première architecture hybride AWS** : conception et mise en place d'une infrastructure as code avec AWS CloudFormation (VPC, VPC Peering, EC2, Amazon Aurora, CloudFront, SQS), reliée au réseau de l'entreprise par un VPN Site-to-Site.
-      - **CI/CD** : automatisation de la livraison des nouvelles versions logicielles avec Bitbucket Pipelines, et scripts Bash pour les postes de travail.
-      - **Sécurité des accès** : mise en place de HashiCorp Vault pour la gestion des secrets et d'un bastion Linux pour l'accès des développeurs aux environnements AWS.
-      - **Réseau et parc informatique** : conception et administration du réseau local (switchs Cisco Catalyst 2960-X, firewall Fortinet FortiGate), gestion de la sécurité informatique et des postes de travail.
+      - **Architecture hybride AWS** : conception et déploiement d'une infrastructure AWS avec CloudFormation (VPC, EC2, Aurora, CloudFront et SQS). Connexion au réseau de l'entreprise par VPN IPsec.
+      - **Sécurité des accès** : déploiement de HashiCorp Vault pour la gestion des secrets et d'un bastion Linux centralisant les accès des développeurs à AWS. Création d'un script de journalisation des commandes.
+      - **CI/CD et automatisation** : automatisation des livraisons logicielles avec Bitbucket Pipelines et création de scripts Bash pour les postes de travail.
+      - **Réseau et parc informatique** : conception et administration du réseau local (Cisco Catalyst, Fortinet FortiGate) et sécurisation des postes de travail.
     </Milestone>
   </Position>
 
   <Position
     title="Chef de Projet"
-    company="Tmm Intégration Services"
+    company="Tmm Solutions (Tmm Groupe)"
     start="2017-12"
     end="2019-02"
   >
     <Milestone>
-      - **Création d'une activité d'audit réseau** : **une dizaine d'audits** réalisés sur site : contrôle du câblage (RJ45, fibre optique), tests de débit entre baies (iPerf) et recommandations de configuration des switchs (Cisco Catalyst 2960). Uniformisation des rapports et formation des futurs techniciens.
-      - **Responsable SAV-logistique par intérim** : management d'une équipe de **trois personnes**, organisation du traitement des tickets et montée en compétence des techniciens en systèmes et réseaux.
+      - **Création d'une activité d'audit réseau** : réalisation d'**une dizaine d'audits sur site**. Contrôle du câblage cuivre et fibre, mesures de débit avec iPerf et recommandations de configuration des switchs. Harmonisation des rapports et formation des techniciens.
+      - **Responsable SAV et logistique par intérim** : encadrement de l'équipe, organisation du traitement des tickets et accompagnement technique des collaborateurs.
+    </Milestone>
+  </Position>
+
+  <Position
+    title="Administrateur Systèmes & Réseaux (Alternance Bac+5)"
+    company="Tmm Solutions (Tmm Groupe)"
+    start="2015-12"
+    end="2017-12"
+  >
+    <Milestone>
+      - **Réseau multisite** : administration des réseaux de **Valence, Lyon et Paris**. Routage inter-VLAN sur Cisco Catalyst, firewalls FortiGate en haute disponibilité, VPN IPsec entre sites et accès distants par VPN SSL.
+      - **Virtualisation et stockage** : exploitation d'un cluster VMware vSphere sur serveurs Dell PowerEdge. Mise en place d'un stockage Solaris/ZFS avec partages NFS pour VMware et SMB pour les utilisateurs. Gestion des droits via Active Directory.
+      - **Environnement utilisateur** : déploiement des postes de travail avec Clonezilla. Gestion de la plateforme Citrix, d'Active Directory, de WSUS et de l'infrastructure à clés publiques (PKI).
+    </Milestone>
+  </Position>
+
+  <Position
+    title="Technicien Systèmes & Réseaux (Alternance Bac+3)"
+    company="GELTI"
+    start="2014-09"
+    end="2015-10"
+  >
+    <Milestone>
+      - **Modernisation de la salle serveurs** : participation au renouvellement des serveurs, à l'installation de VMware ESXi et à la migration d'Active Directory et du DNS sous Windows Server 2012 R2.
+      - **Sauvegarde et PRA** : mise en place d'un plan de sauvegarde avec Veeam Backup & Replication et d'un plan de reprise d'activité (PRA).
+    </Milestone>
+  </Position>
+
+  <Position
+    title="Voyage en Australie"
+    company="PROJET PERSONNEL"
+    start="2014-02"
+    end="2014-06"
+  >
+    <Milestone>
+      - **Voyage en sac à dos** : immersion en anglais, autonomie et adaptation.
+    </Milestone>
+  </Position>
+
+  <Position
+    title="Technicien d'exploitation"
+    company="Crédit Agricole"
+    start="2013-03"
+    end="2013-07"
+  >
+    <Milestone>
+      - **Éditique** : participation au paramétrage et à la mise en production, sous z/OS (IBM), de traitements automatisant l'édition de courriers et de documents publicitaires à l'échelle nationale.
     </Milestone>
   </Position>
 </Experience>
